@@ -1,0 +1,316 @@
+<title>FamBuddy Screen Flows</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one long working page; each flow is a numbered grid of greyscale phone frames with notes underneath, then a telemetry table. */
+:root{
+  --bg:#f4f5f4; --surface:#ffffff; --ink:#1d2120; --muted:#5f6764; --line:#cfd4d2;
+  --wf-bg:#fbfbfb; --wf-fill:#e4e7e6; --wf-strong:#3a403e; --wf-hatch:#d5d9d8;
+  --accent:#2f6f5e; --accent-soft:#e2efea;
+  --dec:#2f6f5e; --dec-bg:#e2efea; --pro:#7a5b12; --pro-bg:#f6ecd2; --open:#9a3a2a; --open-bg:#f7e1dc;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141716; --surface:#1c201f; --ink:#e7ebe9; --muted:#9aa39f; --line:#343a38;
+  --wf-bg:#202423; --wf-fill:#2e3331; --wf-strong:#d4d9d7; --wf-hatch:#363c3a;
+  --accent:#7cc4ad; --accent-soft:#1f3530;
+  --dec:#8fd3bc; --dec-bg:#1f3530; --pro:#e6c578; --pro-bg:#3a321c; --open:#f0a191; --open-bg:#3d2420; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141716; --surface:#1c201f; --ink:#e7ebe9; --muted:#9aa39f; --line:#343a38;
+  --wf-bg:#202423; --wf-fill:#2e3331; --wf-strong:#d4d9d7; --wf-hatch:#363c3a;
+  --accent:#7cc4ad; --accent-soft:#1f3530;
+  --dec:#8fd3bc; --dec-bg:#1f3530; --pro:#e6c578; --pro-bg:#3a321c; --open:#f0a191; --open-bg:#3d2420; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:2rem;letter-spacing:-.01em}
+h2{font-size:1.45rem;margin-top:8px}
+.lede{color:var(--muted);max-width:68ch;margin:8px 0 0}
+header.top{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.tag.d{background:var(--dec-bg);color:var(--dec)} .tag.p{background:var(--pro-bg);color:var(--pro)} .tag.o{background:var(--open-bg);color:var(--open)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-size:.88rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section.flow{margin-top:44px;scroll-margin-top:16px}
+.flowhead{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.path{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.path b{color:var(--ink);font-weight:600}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px}
+.screen{display:flex;flex-direction:column;gap:10px;min-width:0;scroll-margin-top:16px;border-radius:14px;transition:box-shadow .3s}
+.screen.flash{box-shadow:0 0 0 3px var(--accent)}
+.sid{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sid .code{font-family:var(--f-display);font-weight:700;font-variant-numeric:tabular-nums}
+.sid .name{font-weight:600;font-size:.95rem}
+/* phone frame */
+.phone{flex:none;background:var(--wf-bg);border:2px solid var(--wf-strong);border-radius:22px;aspect-ratio:9/17;max-width:100%;padding:14px 12px 0;display:flex;flex-direction:column;gap:8px;overflow:hidden;position:relative;font-size:.78rem;color:var(--wf-strong)}
+.phone .body{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.phone.lock{background:var(--wf-fill)}
+.wf-h{font-family:var(--f-display);font-weight:700;font-size:1rem;line-height:1.25;color:var(--wf-strong)}
+.wf-t{color:var(--wf-strong);opacity:.85}
+.wf-s{font-size:.7rem;opacity:.7}
+.wf-img{background:repeating-linear-gradient(45deg,var(--wf-fill) 0 6px,var(--wf-hatch) 6px 12px);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.68rem;padding:6px;color:var(--wf-strong);min-height:54px}
+.wf-card{border:1.5px solid var(--wf-strong);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.wf-card.sel{border-width:3px}
+.wf-in{border:1.5px solid var(--wf-strong);border-radius:6px;padding:6px 8px;opacity:.8}
+.wf-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wf-chip{border:1.5px solid var(--wf-strong);border-radius:999px;padding:2px 8px;font-size:.7rem}
+.wf-chip.on{background:var(--wf-strong);color:var(--wf-bg)}
+.wf-btn{display:block;width:100%;text-align:center;font:inherit;font-weight:600;padding:8px;border-radius:8px;border:1.5px solid var(--wf-strong);background:var(--wf-strong);color:var(--wf-bg);cursor:pointer}
+.wf-btn.ghost{background:transparent;color:var(--wf-strong)}
+.wf-btn.link{border:none;background:none;color:var(--wf-strong);text-decoration:underline;padding:4px}
+.wf-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wf-btn[data-go]:hover{filter:brightness(1.15)}
+.spacer{flex:1}
+.wf-card .wf-btn.link{text-align:left;text-decoration:none;padding:5px 0;border-bottom:1px solid var(--wf-fill);border-radius:0}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--wf-strong)}
+.dots i.f{background:var(--wf-strong)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:.6rem}.days div{display:flex;flex-direction:column;gap:2px;align-items:center}.days i{font-style:normal;border:1.5px solid var(--wf-strong);border-radius:999px;padding:0 3px;font-weight:600;min-width:20px}
+.bar{height:8px;border-radius:4px;border:1.5px solid var(--wf-strong);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--wf-strong)}
+.tabbar{margin-top:auto;display:flex;justify-content:space-around;border-top:1.5px solid var(--wf-strong);padding:6px 0 10px;margin:auto -12px 0;font-size:.66rem}
+.subtabs{display:flex;border:1.5px solid var(--wf-strong);border-radius:8px;overflow:hidden;font-size:.7rem;font-weight:600}.subtabs span{flex:1;text-align:center;padding:4px}.subtabs span.on{background:var(--wf-strong);color:var(--wf-bg)}
+.tabbar span.on{font-weight:700;text-decoration:underline}
+.notif{background:var(--wf-bg);border-radius:10px;padding:8px;border:1.5px solid var(--wf-strong)}
+.emo{display:flex;justify-content:space-between;gap:6px}
+.emo div{flex:1;border:1.5px solid var(--wf-strong);border-radius:8px;text-align:center;padding:6px 2px;font-size:.68rem}
+.emo div b{display:block;font-size:1.1rem}
+.items3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.items3 .wf-card{padding:5px;align-items:center;text-align:center;font-size:.64rem}
+.items3 .wf-img{min-height:40px;width:100%}
+/* notes */
+.notes{font-size:.83rem;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.notes p{margin:0}
+.notes .k{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;display:block}
+.notes code{font-size:.75rem;background:var(--wf-fill);padding:1px 4px;border-radius:3px;word-break:break-word}
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.84rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-display);font-weight:600;background:var(--bg);position:sticky;top:0}
+td code{font-size:.78rem;font-weight:600}
+tr.grp td{background:var(--accent-soft);font-weight:600;font-family:var(--f-display)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:80ch}
+.box ul,.box ol{margin:6px 0 0;padding-left:20px}
+.box li{margin:4px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:14px}
+.cols>*{min-width:0}
+@media (prefers-reduced-motion:reduce){.screen{transition:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">FamBuddy · Experiment 2 · Draft for discussion</div>
+  <h1>FamBuddy Screen Flows</h1>
+  <p class="lede">Greyscale wireframes for the four flows in the brief, plus the telemetry table. Tap any dark button inside a screen to jump to the screen it leads to. Under each screen are its purpose, what its controls do, and the events it records. We'll turn these into spec requirements together.</p>
+  <div class="legend"><span class="tag d">Decided</span> from the brief or your chat <span class="tag p">Proposed</span> my idea <span class="tag o">Open</span> needs an answer</div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#onboarding">1 · Onboarding</a><a href="#quest">2 · Logging a quest</a><a href="#rewards">3 · Rewards</a><a href="#progress">4 · Progress</a><a href="#support">Supporting screens</a><a href="#telemetry">5 · Telemetry</a><a href="#open">Open questions</a>
+  </nav>
+  <div class="box"><strong>App structure</strong> <span class="tag p">Proposed</span>
+    <ul><li>Three tabs <span class="tag d">Decided</span>: <b>Today's quest</b>, <b>Neighbourhood</b> and <b>Settings</b>.</li>
+    <li>Neighbourhood has 2 sub-tabs: <b>Map</b> (the neighbourhood itself) and <b>Progress</b> (moments, streaks, how they felt, and rewards later on).</li>
+    <li>Settings holds every settings control.</li>
+    <li>The art direction is still called "Our HDB Estate". In the app, the parent sees it as "your neighbourhood" <span class="tag p">Proposed</span>.</li>
+    <li>The quest day starts at 4am Singapore time.</li></ul></div>
+</header>
+
+<div id="flows"></div>
+
+<section class="flow" id="telemetry">
+  <div class="flowhead"><div class="eyebrow">Flow 5 · Not a flow</div><h2>Backend analytics and telemetry</h2>
+  <p class="lede">Every event also carries these common fields: <code>user_id</code> (a random ID, never the phone number), <code>timestamp</code>, <code>session_id</code>, <code>app_version</code>, <code>platform</code> (iOS or Android, and the browser) and <code>installed_to_home_screen</code> (yes or no).</p></div>
+  <div class="tablewrap"><table id="tele"><thead><tr><th>Event</th><th>When it fires</th><th>Extra fields</th><th>What it helps answer</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+
+  <h3 style="margin-top:28px">Measures built from these events</h3>
+  <p class="lede">These follow the brief's success test and the Quests-tips measures. The habit comes first, then app use, then harm.</p>
+  <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Measure</th><th>How it's worked out</th><th>Target and time frame</th><th>Status</th></tr></thead><tbody>
+  <tr class="grp"><td colspan="4">Habit: real-life steps</td></tr>
+  <tr><td>Quest completion rate</td><td><code>quest_completed</code> ÷ <code>quest_selected</code></td><td>To agree</td><td><span class="tag o">Open</span></td></tr>
+  <tr><td>Days with a quest (per parent, per week)</td><td>Distinct quest days from <code>quest_completed</code></td><td>Suggestion: median of 4 or more days in week 2</td><td><span class="tag p">Proposed</span></td></tr>
+  <tr><td>Perceived connection</td><td>Share of 🙂 in <code>quest_rated</code>, leaving out skips</td><td>To agree</td><td><span class="tag o">Open</span></td></tr>
+  <tr><td>Repeat behaviour (doing it without the app)</td><td>Needs a one-question check-in, for example on day 7: "Did you do any of these moments on your own this week?"</td><td>To agree</td><td><span class="tag o">Open</span></td></tr>
+  <tr class="grp"><td colspan="4">App use</td></tr>
+  <tr><td>Adoption</td><td>Strangers with <code>account_created</code> and a first <code>quest_completed</code>. Strangers are identified by <code>recruit_channel</code>.</td><td>50 strangers during the run</td><td><span class="tag d">Decided</span></td></tr>
+  <tr><td>Retention</td><td>Share of adopters with a <code>quest_completed</code> in their 2nd week (or the last 3 days of a 1-week run)</td><td>The number is to agree</td><td><span class="tag o">Open</span></td></tr>
+  <tr><td>Daily check-in rate</td><td>Days with <code>app_opened</code> ÷ days since sign-up</td><td>Watch only. A high value with few completions counts as failure.</td><td><span class="tag p">Proposed</span></td></tr>
+  <tr><td>Quest selection rate and pillar preference</td><td><code>quest_selected</code> ÷ <code>quest_pair_shown</code>, split by pillar</td><td>Watch only</td><td><span class="tag d">Decided</span></td></tr>
+  <tr class="grp"><td colspan="4">Harm: signs the app isn't helping</td></tr>
+  <tr><td>Reminders switched off or paused</td><td><code>reminders_changed</code> to off, or <code>pause_started</code></td><td>Review if more than 20% of users in week 1</td><td><span class="tag p">Proposed</span></td></tr>
+  <tr><td>"Not this time" ratings</td><td>Share of 😕 in <code>quest_rated</code></td><td>Review any quest where 😕 is above 30%</td><td><span class="tag p">Proposed</span></td></tr>
+  <tr><td>Data deletion requests</td><td><code>data_delete_requested</code></td><td>Read every one</td><td><span class="tag p">Proposed</span></td></tr>
+  </tbody></table></div>
+
+  <h3 style="margin-top:28px">Personal data we'd collect</h3>
+  <p class="lede">The brief says we agree the list first, then get approval. This is the smallest list the flows need. <span class="tag o">Open</span> Confirm it with whoever handles approval under the Personal Data Protection Act (PDPA).</p>
+  <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Data</th><th>Why we need it</th><th>Notes</th></tr></thead><tbody>
+  <tr><td>Mobile number</td><td>One-time password (OTP) at sign-up and each login</td><td>Kept apart from analytics. Never sent with events.</td></tr>
+  <tr><td>Username or nickname</td><td>Greeting the parent; a unique name for the account</td><td>No PIN is collected.</td></tr>
+  <tr><td>The 2 chosen pillars</td><td>Choosing quests</td><td>Family interests are no longer collected (O6 removed).</td></tr>
+  <tr><td>Quest time window</td><td>Sending the daily quest</td><td>A 2-hour window, such as 6–8 pm</td></tr>
+  <tr><td>Push notification token</td><td>Sending the reminder</td><td>Deleted when reminders are turned off</td></tr>
+  <tr><td>Quest, rating and neighbourhood activity</td><td>The app itself, plus the measures above</td><td>Linked to the random user ID</td></tr>
+  <tr><td>Recruitment channel</td><td>Proving the 50 users are strangers</td><td>A code from the sign-up link, such as <code>fb_ad_01</code></td></tr>
+  <tr><td><i>Not collected</i></td><td>Children's names, ages or number of children; location; contacts</td><td>Children don't use the app, and quests don't name a child.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="flow" id="open">
+  <div class="flowhead"><div class="eyebrow">For discussion</div><h2>Open questions from these screens</h2></div>
+  <div class="box"><ol id="openlist"></ol></div>
+</section>
+</div>
+
+<script>
+const T={d:'<span class="tag d">Decided</span>',p:'<span class="tag p">Proposed</span>',o:'<span class="tag o">Open</span>'};
+const tabs=on=>`<div class="tabbar"><span class="${on==0?'on':''}">Today's quest</span><span class="${on==1?'on':''}">Neighbourhood</span><span class="${on==2?'on':''}">Settings</span></div>`;
+const sub=on=>`<div class="subtabs"><span class="${on==0?'on':''}">Map</span><span class="${on==1?'on':''}">Progress</span></div>`;
+const B=(label,go,cls='')=>`<button class="wf-btn ${cls}" ${go?`data-go="${go}"`:''} type="button">${label}</button>`;
+
+const FLOWS=[
+{id:'onboarding',eyebrow:'Flow 1',title:'Onboarding',path:'<b>O1</b> Welcome → <b>O2</b> Phone → <b>O3</b> Code → <b>O4</b> Nickname → <b>O7</b> What to build on → <b>O8</b> When suits you → <b>O5</b> Your data → <b>O9</b> Notifications → <b>O10</b> Your neighbourhood and first reward → Today (L1). <i>O6 was removed on 2 Dec.</i>',
+lede:'Goal: a new parent reaches their first quest without help, in about 2 minutes. Client review, 2 Dec: O1, O2, O3 and O10 are approved as drawn.',
+screens:[
+{c:'O1',n:'Welcome',s:'d',ui:`<div class="wf-img" style="min-height:110px">Neighbourhood illustration</div><div class="wf-h">Small moments, closer family</div><div class="wf-t">One 2-minute quest a day to connect with your child.</div><div class="spacer"></div>${B('Get started','O2')}${B('I have an account','S4','ghost')}`,
+ p:'Explain the purpose and benefits in one screen. Approved.',ctl:'Get started → O2. I have an account → log in (S4).',ev:['onboarding_step_viewed']},
+{c:'O2',n:'Your mobile number',s:'d',ui:`<div class="wf-h">Your mobile number</div><div class="wf-t">We'll text you a 6-digit code.</div><div class="wf-in">+65 ▢▢▢▢ ▢▢▢▢</div><div class="wf-s">We use your number only to sign you in.</div><div class="spacer"></div>${B('Send code','O3')}`,
+ p:'Start sign-up with a one-time password (OTP). Approved.',ctl:'Send code → texts the OTP → O3.',ev:['onboarding_step_viewed','otp_requested']},
+{c:'O3',n:'Enter code',s:'d',ui:`<div class="wf-h">Enter the code</div><div class="wf-t">Sent to +65 •••• 1234</div><div class="wf-row"><span class="wf-in">_</span><span class="wf-in">_</span><span class="wf-in">_</span><span class="wf-in">_</span><span class="wf-in">_</span><span class="wf-in">_</span></div>${B('Send a new code',null,'link')}<div class="spacer"></div>${B('Continue','O4')}`,
+ p:'Verify the phone number. Approved.',ctl:'The code fills in automatically where the phone allows. "Send a new code" has no countdown on screen.',ev:['otp_verified','otp_failed']},
+{c:'O4',n:'Your nickname',s:'d',ui:`<div class="wf-h">What should we call you?</div><div class="wf-s">Username or nickname</div><div class="wf-in">e.g. sunnydad</div><div class="spacer"></div>${B('Continue','O7')}`,
+ p:'Decided: username or nickname only, with no PIN. A returning parent logs in with their phone number and an OTP, but only if the front-end cache has been wiped (S4).',ctl:'Shows an inline message if the name is taken. Continue → O7.',ev:['account_created (recruit_channel)']},
+{c:'O7',n:'What to build on',s:'d',ui:`<div class="wf-h">What do you want to build connections on?</div><div class="wf-t">Your quests will be sent based on what you want.</div><div class="wf-s">Pick 2</div><div class="wf-card sel"><b>Pockets of quality time</b><span class="wf-s">Short moments of full attention</span></div><div class="wf-card sel"><b>Talking</b><span class="wf-s">Taking turns, sharing, listening</span></div><div class="wf-card"><b>Showing affection</b><span class="wf-s">Small signs they matter</span></div><div class="spacer"></div>${B('Continue','O8')}`,
+ p:'Decided: choose 2 of QT, TC and SA, with the new title and explainer. Parental self-care (PSC) isn\'t offered here. Proposed: drop the old line "Self-care quests are included for everyone".',ctl:'Continue unlocks at exactly 2. Tapping a third swaps out the oldest choice.',ev:['pillars_chosen']},
+{c:'O8',n:'When suits you?',s:'dp',ui:`<div class="wf-h">When suits you?</div><div class="wf-t">We will send your quest during that time range.</div><div class="wf-card sel"><b>After dinner</b><span class="wf-s">6–8 pm</span></div><div class="wf-card"><b>Bedtime</b><span class="wf-s">8–10 pm</span></div><div class="wf-card"><b>Breakfast</b><span class="wf-s">6–8 am</span></div><div class="wf-card"><b>Other</b><span class="wf-s">Choose a 2-hour slot ▾</span></div><div class="spacer"></div>${B('Continue','O5')}`,
+ p:'Decided: the parent picks a 2-hour window, either a preset or their own. Proposed: quests can still be opened and done at any time of day, and the window only decides when the notification arrives.',ctl:'Pick one. Other opens a start-time picker in 30-minute steps (Proposed), and the window always lasts 2 hours.',ev:['quest_window_set (preset, start, end)']},
+{c:'O5',n:'Your data',s:'do',ui:`<div class="wf-h">What we keep</div><div class="wf-card"><div class="wf-t">✓ Your number, to sign you in</div><div class="wf-t">✓ Your choices and quests</div><div class="wf-t">✗ Nothing about your children</div></div>${B('Read the privacy notice',null,'link')}<div class="wf-row"><span class="wf-in">☐</span><span class="wf-t">I agree</span></div><div class="spacer"></div>${B('Continue','O9')}`,
+ p:'Decided (3 Dec): moved to just after O8, so consent comes right before notifications. Consent under the Personal Data Protection Act (PDPA). Decided: the privacy notice is placeholder text for now. The final text will be provided before the app opens to strangers.',ctl:'Continue unlocks once "I agree" is ticked. Continue → O9.',ev:['consent_given (notice version)']},
+{c:'O9',n:'Notifications',s:'do',ui:`<div class="wf-h">Get your daily quest</div><div class="wf-t">We'll send it during your chosen time: after dinner, 6–8 pm. You can change or stop it any time.</div><div class="wf-img">iPhone: "Add to Home Screen" steps</div><div class="spacer"></div>${B('Allow notifications','O10')}${B('Not now','O10','ghost')}`,
+ p:'Decided: there\'s no "remind me at" time. The system decides the exact send time inside the parent\'s window, using logic still to be determined (Open). This screen only asks for notification permission. Making iPhone notifications reliable is the developer\'s P1 task.',ctl:'Allow → the system permission prompt. Not now → continue without notifications.',ev:['notification_permission (granted / denied / unsupported)','installed_to_home_screen']},
+{c:'O10',n:'Your neighbourhood and first reward',s:'dp',ui:`<div class="wf-h">This is your neighbourhood</div><div class="wf-t">Every quest you complete adds something to it.</div><div class="wf-img" style="min-height:120px">Free item drops onto the map (animation)</div><div class="wf-card"><b>🎁 Your first reward</b><span class="wf-s">We've given you your 1st reward to get you started! A void-deck bench is now in your neighbourhood.</span></div><div class="wf-t">Now let's start with today's quest!</div><div class="spacer"></div>${B('Do today\'s quest!','L1')}`,
+ p:'Decided (3 Dec): reward the parent straight away. A free first item is shown with an animation, and the app places it on the map for them. Proposed: this item counts towards the first unlock at 5 items.',ctl:'Do today\'s quest! → L1. The parent doesn\'t need to place the item, because the app does it.',ev:['onboarding_completed (duration)','item_awarded (source = welcome)']},
+]},
+{id:'quest',eyebrow:'Flow 2',title:'Logging a quest',path:'<b>L0</b> Reminder → <b>L1</b> Today: 2 quests with tips → <b>L3</b> Go connect → <b>L4</b> How did it feel? → Rewards (R1). <i>L2 was merged into L1, and L5 was removed, on 2 Dec.</i>',
+lede:'Goal: no more than 2 taps and under 30 seconds in the app before the real-life step. The examples use the real quest and tip text from the Quests-tips board.',
+screens:[
+{c:'L0',n:'Daily reminder',s:'d',lock:1,ui:`<div class="wf-s" style="text-align:center">7:00 PM</div><div class="notif"><b>FamBuddy</b><div class="wf-t">After dinner: 2 minutes with your child? Today's quests are ready.</div></div><div class="spacer"></div>${B('Open','L1')}`,
+ p:'The external trigger: one a day inside the parent\'s window. Decided: it\'s skipped if today\'s quest is already done.',ctl:'Tap → opens Today (L1). If the front-end cache has been wiped, the parent logs in first (S4).',ev:['reminder_sent','reminder_opened','reminder_skipped (reason)']},
+{c:'L1',n:'Today: quest and tip',s:'dp',ui:`<div class="wf-h">Today's quests</div><div class="wf-s">Pick one</div><div class="wf-card"><span class="wf-chip" style="align-self:flex-start">Talking</span><b>Foodie Face-Off</b><span class="wf-s">If you could eat only one dish for a whole week, what would it be? Share your picks and why!</span><span class="wf-s" style="border-top:1px dashed currentColor;padding-top:4px"><b>Tip:</b> Ask open-ended questions instead of yes / no questions… <u>More</u></span>${B('Let\'s do this one','L3')}</div><div class="wf-card"><span class="wf-chip" style="align-self:flex-start">Quality time</span><b>Snack Buddies</b><span class="wf-s">Grab a snack together and enjoy a few minutes of each other's company!</span><span class="wf-s" style="border-top:1px dashed currentColor;padding-top:4px"><b>Tip:</b> Quality time does not mean expensive or lengthy family outings… <u>More</u></span>${B('Let\'s do this one','L3')}</div>${tabs(0)}`,
+ p:'Decided: L1 and L2 are combined. Each of the 2 quests shows its full quest text and its paired tip. Proposed: the layout fits if each tip is cut to 2 lines, with "More" to read the rest in place. The week dots move to the Progress sub-tab to make room.',ctl:'"Let\'s do this one" locks in today\'s choice (so the other quest can return in 3 days) → L3. "More" expands the tip without leaving the screen.',ev:['quest_pair_shown (ids, pillars, is_psc_day)','tip_expanded (quest_id)','quest_selected (id, other_id)']},
+{c:'L1b',n:'Today: done state',s:'p',ui:`<div class="wf-h">Done for today ✓</div><div class="wf-t">New quests tomorrow.</div><div class="wf-img" style="min-height:120px">Your neighbourhood, with today's item</div>${tabs(0)}`,
+ p:'Not a separate screen. This is what the Today tab shows if the parent opens the app again after finishing, so there\'s nothing left to tap.',ctl:'Display only.',ev:['app_opened (state = done_for_today)']},
+{c:'L3',n:'Go connect',s:'d',ui:`<div class="wf-img" style="min-height:120px">Calm illustration</div><div class="wf-h">Over to you</div><div class="wf-t">Put your phone down and enjoy it. Come back when you're done.</div><div class="spacer"></div>${B('Done','L4')}${B('Not now',null,'link')}`,
+ p:'Hand off to real life. Approved. Decided (3 Dec): the button is renamed "Done".',ctl:'Done → L4. Not now → back to Today, and the choice is kept for today.',ev:['quest_completed (id, minutes since selected)','quest_deferred']},
+{c:'L4',n:'How did that feel?',s:'d',ui:`<div class="wf-h">How did that feel?</div><div class="emo"><div><b>🙂</b>Good</div><div><b>😐</b>Okay</div><div><b>😕</b>Not this time</div></div><div class="spacer"></div>${B('Continue','R1')}${B('Skip','R1','link')}`,
+ p:'The single rating question. Approved. Decided: it goes straight to the reward (R1).',ctl:'One tap rates and moves on to R1. Skip also goes to R1.',ev:['quest_rated (good / okay / not_this_time / skipped)']},
+]},
+{id:'rewards',eyebrow:'Flow 3',title:'Getting and using a reward',path:'<b>R1</b> You earned an item → <b>R2</b> Place it → <b>R3</b> Placed → My neighbourhood (P1) · When a count is reached: <b>R5</b> New area unlocked. <i>R4 was removed on 2 Dec.</i>',
+lede:'Rule: every completed quest earns 1 item, whatever the pillar, and at most 1 a day. There\'s no choosing. Items are never taken away.',
+screens:[
+{c:'R1',n:'You earned an item',s:'dp',ui:`<div class="wf-h">You earned an item</div><div class="wf-img" style="min-height:130px">Void-deck bench (reveal animation)</div><div class="wf-t">A void-deck bench for your neighbourhood.</div><div class="spacer"></div>${B('Place it','R2')}`,
+ p:'Decided: there\'s no choice. The parent is given 1 item. Proposed: the item is drawn at random from the ones they don\'t own yet, so each reveal is a small, free surprise.',ctl:'Place it → R2.',ev:['item_awarded (item_id)']},
+{c:'R2',n:'Place it',s:'dp',ui:`<div class="wf-img" style="min-height:170px">Neighbourhood with free spots outlined ◌ ◌ ◌</div><div class="wf-t">Tap a spot for your bench.</div><div class="spacer"></div>${B('Place here','R3')}${B('Place it for me','R3','link')}`,
+ p:'"Using" the item means placing it in the neighbourhood. Approved. Proposed: since there\'s no "To place" tray any more, the "Later" button becomes "Place it for me", which places the item automatically. The parent can move it later (P3).',ctl:'Tap a spot, then Place here → R3. Or Place it for me → R3.',ev:['item_placed (spot, auto: yes/no)']},
+{c:'R3',n:'Placed',s:'d',ui:`<div class="wf-img" style="min-height:170px">Bench appears with a short settle animation</div><div class="wf-h">Bench added</div><div class="wf-t">7 moments shared</div><div class="spacer"></div>${B('See my neighbourhood','P1')}`,
+ p:'Make the moment feel good with short motion and an optional sound. Approved. The parent then lands on their neighbourhood, since L5 was removed.',ctl:'See my neighbourhood → P1, or → R5 when an area unlocks. The animation runs under 1.5 seconds and respects reduced motion.',ev:[]},
+{c:'R5',n:'New area unlocked',s:'dp',ui:`<div class="wf-img" style="min-height:150px">Void deck appears beside the block</div><div class="wf-h">You unlocked the void deck</div><div class="wf-t">More space for your neighbourhood.</div><div class="spacer"></div>${B('Take a look','P1')}`,
+ p:'Decided: unlocks. Proposed numbers: areas unlock at 5, 12, 20 and 30 items (all settings). A gap never closes an area.',ctl:'Shown once, straight after R3 when the count is reached.',ev:['area_unlocked (area, item_count)']},
+]},
+{id:'progress',eyebrow:'Flow 4',title:'Your neighbourhood: map and progress',path:'Neighbourhood tab → <b>Map</b> sub-tab: <b>P1</b> Map (panning) ⇄ <b>P3</b> Item selected (story bubble and drag) · <b>Progress</b> sub-tab: <b>P4</b> Progress. <i>P2 was removed on 3 Dec; the item story is now a bubble on the map.</i>',
+lede:'Decided: the Neighbourhood tab has 2 sub-tabs, Map and Progress.',
+screens:[
+{c:'P1',n:'Map: panning',s:'d',ui:`${sub(0)}<div class="wf-img" style="min-height:220px">Neighbourhood map<br>✋ drag with a finger to pan</div><div class="wf-t"><b>7 rewards claimed</b> for your neighbourhood</div><div class="wf-s">Playground unlocks at 12</div><div class="bar"><span style="width:58%"></span></div>${tabs(1)}`,
+ p:'Decided (3 Dec): there\'s no Move button. The parent pans the map with their finger. The line under the map says "X rewards claimed for neighbourhood". Decided: keep the small bar showing the next unlock.',ctl:'Drag to pan. Tap an item → P3. Map / Progress switches sub-tab (→ P4).',ev:['map_viewed']},
+{c:'P3',n:'Map: item selected',s:'d',ui:`${sub(0)}<div class="wf-img" style="min-height:220px;position:relative;align-items:flex-start;justify-content:flex-start"><span style="margin:60px 0 0 40px;border:2px dashed currentColor;padding:4px 6px;border-radius:6px">Bench ✥</span><span class="wf-card" style="position:absolute;left:96px;top:14px;background:var(--wf-bg);padding:5px 7px;font-size:.62rem;max-width:120px">Void-deck bench<br>Added Tue 3 Feb, after Foodie Face-Off 🙂</span></div><div class="wf-s">Drag the bench to move it. Tap the map to finish.</div>${B('Done','P1')}${tabs(1)}`,
+ p:'Decided (3 Dec): tapping an item does two things. It shows the item story as a small bubble beside the item on the map (this replaces P2), and it lets the parent drag the item. It\'s one state, not a new page.',ctl:'Drag the item → moves it. Tap anywhere on the map, or Done → back to panning (P1). Items can\'t be deleted.',ev:['item_tapped (item_id)','item_moved (item_id, from, to)']},
+{c:'P4',n:'Progress',s:'d',ui:`${sub(1)}<div class="wf-s">Past 7 days</div><div class="days">${['Fri','Sat','Sun','Mon','Tue','Wed','Thu'].map((d,i)=>`<div><span>${d}</span><i>${['TC','QT','–','SA','TC','–','PSC'][i]}</i></div>`).join('')}</div><div class="wf-card"><span class="wf-s">Streak</span><span>Current streak: 5 days</span><span>Best streak: 8 days</span></div><div class="wf-card"><span class="wf-s">Moments by pillar (since you joined)</span><span>Quality time 6 · Talking 9 · Affection 3 · Self-care 2</span></div><div class="wf-card"><span class="wf-s">How they felt (average)</span><span>Mostly 🙂 · 2.6 out of 3</span></div><div class="wf-card" style="border-style:dashed"><span class="wf-s">Rewards: coming later</span></div>${tabs(1)}`,
+ p:'Decided (3 Dec): the past 7 days, with a pill under each day showing the pillar done (– means none). Current and best streak, counted with the forgiving rule. Moments by pillar is the total number of actions since onboarding, split across all 4 pillars. How they felt is the average of all ratings: 🙂 = 3, 😐 = 2, 😕 = 1, with skipped ratings left out. A single missed day doesn\'t break the streak or add to it, and two missed days in a row end it.',ctl:'Display only. Map / Progress switches sub-tab (→ P1).',ev:['progress_viewed']},
+]},
+{id:'support',eyebrow:'Settings tab and supporting screens',title:'Settings',path:'<b>S1</b> Settings → <b>S5</b> Your name · <b>S6</b> Behaviours · <b>S7</b> Reminder times · <b>S2</b> Pause reminders · <b>S8</b> What we record · <b>S9</b> Sign out. <b>S3</b> Welcome back and <b>S4</b> Log in appear when needed.',
+lede:'Decided (3 Dec): rebuilt from Wei Lieh\'s marked-up reference. Removed: Children, Weekly Wrap Up, the "coming soon" privacy rows, how-often settings, deliberate behaviours and weekend times.',
+screens:[
+{c:'S1',n:'Settings tab',s:'d',ui:`<div class="wf-h">Settings</div><div class="wf-s"><b>About you</b></div><div class="wf-card" style="padding:5px 8px">${B('Your name · sunnydad ›','S5','link')}</div><div class="wf-s"><b>Reminders</b></div><div class="wf-card" style="padding:5px 8px;gap:0">${B('Behaviours · Talking, Quality time ›','S6','link')}${B('Reminder times · After dinner ›','S7','link')}${B('Pause reminders · Off ›','S2','link')}</div><div class="wf-s"><b>Privacy</b></div><div class="wf-card" style="padding:5px 8px">${B('What we record ›','S8','link')}</div><div class="wf-s"><b>Account</b></div><div class="wf-card" style="padding:5px 8px">${B('Sign out ›','S9','link')}</div><div class="wf-s">You stay signed in on this phone until you sign out.</div>${tabs(2)}`,
+ p:'Decided: 4 groups. About you: Your name. Reminders: Behaviours, Reminder times, Pause reminders. Privacy: What we record. Account: Sign out. Decided (3 Dec): the parent stays signed in on this phone until they sign out.',ctl:'Each row opens its screen.',ev:['settings_viewed']},
+{c:'S5',n:'Your name',s:'d',ui:`<div class="wf-s">‹ Back</div><div class="wf-h">What shall we call you?</div><div class="wf-in">sunnydad</div>${B('Save','S1','ghost')}`,
+ p:'Change the nickname set in O4.',ctl:'Save → back to S1. Shows an inline message if the name is taken.',ev:['nickname_changed']},
+{c:'S6',n:'Behaviours',s:'dp',ui:`<div class="wf-s">‹ Back</div><div class="wf-h">Behaviours</div><div class="wf-card"><div class="wf-t">☑ Pockets of quality time</div><div class="wf-t">☑ Talking</div><div class="wf-t" style="opacity:.5">☐ Showing affection</div></div><div class="wf-s">Choose 2. Untick one to choose another.</div><div class="spacer"></div>${B('Save','S1','ghost')}`,
+ p:'Decided: one list of quick behaviours, choose up to 2. No "how often" and no deliberate behaviour. Proposed: the list is our 3 pillars, and exactly 2 must be ticked, to match O7. Self-care isn\'t offered here.',ctl:'Unticked items grey out once 2 are ticked. Save → S1. Changes apply from tomorrow\'s quest pair.',ev:['pillars_changed (old, new)']},
+{c:'S7',n:'Reminder times',s:'dp',ui:`<div class="wf-s">‹ Back</div><div class="wf-h">Reminder times</div><div class="wf-card sel"><b>After dinner</b><span class="wf-s">6–8 pm</span></div><div class="wf-card"><b>Bedtime</b><span class="wf-s">8–10 pm</span></div><div class="wf-card"><b>Breakfast</b><span class="wf-s">6–8 am</span></div><div class="wf-card"><b>Other</b><span class="wf-s">Choose a 2-hour slot ▾</span></div><div class="spacer"></div>${B('Save','S1','ghost')}`,
+ p:'Decided: one reminder time, with no school-day or weekend split, no extra times. Proposed: this uses the same 2-hour windows as O8 rather than an exact time, since the system picks the send time inside the window.',ctl:'Pick one → Save → S1.',ev:['quest_window_set (preset, start, end)']},
+{c:'S2',n:'Pause reminders',s:'p',ui:`<div class="wf-s">‹ Back</div><div class="wf-h">Pause reminders</div><div class="wf-t">Reminders and your streak pause. Your neighbourhood stays as it is.</div><div class="wf-row"><span class="wf-chip">3 days</span><span class="wf-chip on">1 week</span><span class="wf-chip">2 weeks</span><span class="wf-chip">Off</span></div><div class="spacer"></div>${B('Save','S1')}`,
+ p:'Kept from your reference ("Pause reminders · Off"). Proposed: pause for up to 14 days (a setting), and the streak pauses too.',ctl:'Pausing ends early if the parent completes a quest.',ev:['pause_started','pause_ended']},
+{c:'S8',n:'What we record',s:'d',ui:`<div class="wf-s">‹ Back</div><div class="wf-h">What we record</div><div class="wf-card"><b>What we record</b><span class="wf-s">Your mobile number, nickname, the behaviours and time you chose, the quests you complete, how they felt, and your neighbourhood.</span><b>What we don't</b><span class="wf-s">Nothing about your children. No photos, contacts or location.</span></div><div class="wf-s">You agreed on 14 Nov 2026. To withdraw, delete your data.</div>${B('Terms and Conditions ›',null,'ghost')}${B('Delete my data',null,'link')}`,
+ p:'Decided: one privacy page with what we record and Terms and Conditions. Your reference crossed out a separate "Delete" row. The guardrails require that parents can delete their data easily, so a "Delete my data" link sits at the bottom of this page (approved 3 Dec).',ctl:'Terms and Conditions opens the notice (placeholder text for now). Delete my data asks to confirm on the page itself, then removes everything.',ev:['privacy_viewed','data_delete_requested']},
+{c:'S9',n:'Sign out',s:'d',ui:`<div class="wf-s">‹ Back</div><div class="wf-h">Sign out of this phone?</div><div class="wf-card"><span class="wf-s">You will need your mobile number and a text code to sign in again. Your neighbourhood and everything you've done stay as they are.</span></div>${B('Yes, sign out','S4','ghost')}${B('Cancel','S1','ghost')}`,
+ p:'Decided: sign out, with a confirmation step.',ctl:'Yes, sign out → S4 (Log in). Cancel → S1.',ev:['signed_out']},
+{c:'S3',n:'Welcome back',s:'p',ui:`<div class="wf-h">Welcome back</div><div class="wf-t">Your neighbourhood is just as you left it.</div><div class="wf-img" style="min-height:110px">Neighbourhood</div>${B('Today\'s quests (short ones)','L1')}${B('Change my quest time',null,'link')}`,
+ p:'Shown after 3 or more days away. It never shows a count of missed days.',ctl:'Goes to an easier pair on L1.',ev:['welcome_back_shown (gap_days)']},
+{c:'S4',n:'Log in',s:'d',ui:`<div class="wf-h">Welcome back</div><div class="wf-s">Mobile number</div><div class="wf-in">+65 ▢▢▢▢ ▢▢▢▢</div><div class="wf-t">We'll text you a code.</div><div class="spacer"></div>${B('Send code','L1')}`,
+ p:'Decided: no PIN. Login is needed only if the web app\'s front-end cache has been wiped, or after Sign out (S9). Otherwise, tapping the home-screen icon goes straight into the app.',ctl:'Send code → enter the code (same as O3) → L1.',ev:['login_success','login_failed']},
+]},
+];
+
+const TELE=[
+['Onboarding and account'],
+['onboarding_step_viewed','Each onboarding screen opens','step (O1 to O10, no O6)','Where do new parents drop off?','p'],
+['otp_requested / otp_verified / otp_failed','OTP sent / accepted / rejected','none','Is sign-up by text message a barrier?','p'],
+['account_created','After O4','recruit_channel','Adoption; proving users are strangers','d'],
+['consent_given','After O5','notice_version','A PDPA record','p'],
+['pillars_chosen','After O7','pillar_1, pillar_2','Pillar preference','d'],
+['quest_window_set','After O8, or a change in settings','preset (after_dinner, bedtime, breakfast, other), start, end','Does the window match when quests actually get done?','d'],
+['notification_permission','After O9','result, platform','De-risking iPhone notifications (P1)','p'],
+['onboarding_completed','O10 shown','duration_seconds','Time to first success','p'],
+['Daily loop'],
+['reminder_sent / reminder_skipped','At the reminder time','reason (done_already, backed_off, paused)','Reminder load per parent','p'],
+['reminder_opened','The parent taps the reminder','minutes_after_send','Does the reminder trigger action?','d'],
+['app_opened','Any visit','source (reminder, home_screen, link), state','Daily check-in rate','d'],
+['quest_pair_shown','L1 renders a new pair','quest_ids[], pillars[], is_psc_day','The base for the selection rate','d'],
+['tip_expanded','"More" on a tip in L1','quest_id','Do parents read the tips?','p'],
+['quest_selected','"Let\'s do this one" on L1','quest_id, other_quest_id, pillar','Quest selection rate; pillar preference','d'],
+['quest_completed','"Done" on L3','quest_id, pillar, minutes_since_selected, local_time','Completion rate; habit days; adoption','d'],
+['quest_deferred','"Not now" on L3','quest_id','Friction: chosen but not done','p'],
+['quest_rated','L4','rating (good, okay, not_this_time, skipped)','Perceived connection; harm','d'],
+['Rewards and progress'],
+['item_awarded','R1, or O10 for the welcome item','item_id, source (quest, welcome)','Reward pacing','d'],
+['item_placed / item_moved','R2, P3','item_id, spot or from/to, auto (yes/no)','Engagement with the neighbourhood','p'],
+['area_unlocked','R5','area, item_count','Progress pacing','p'],
+['map_viewed / progress_viewed / item_tapped','P1, P4, P3','item_id for item_tapped','Are the map and progress pages used?','d'],
+['run_updated','A quest completed, or a run ends','run_length, best_run, ended (yes / no)','Streaks (decided in the brief)','d'],
+['Control and harm'],
+['reminders_changed','Settings tab (S1)','on/off','Harm: notifications switched off','p'],
+['nickname_changed','Settings tab (S1)','none','Account upkeep','p'],
+['pause_started / pause_ended','S2','days, ended_early','Harm and need for breaks','p'],
+['welcome_back_shown','S3','gap_days','Restarting after a gap','p'],
+['pillars_changed','S6 Behaviours','old, new','Fit of the pillars chosen at onboarding','d'],
+['settings_viewed / privacy_viewed','S1, S8','none','Do parents look at what we record?','p'],
+['signed_out','S9','none','Account upkeep','d'],
+['data_delete_requested','Settings','none','A PDPA duty; harm','p'],
+['login_success / login_failed','S4','method (otp)','Is login a barrier?','p'],
+];
+
+const OPEN=[
+'Send-time logic (O9): how does the system pick the exact time inside the 2-hour window? For example, a fixed point, a random time, or learning from when the parent usually completes quests.',
+'Who approves the privacy notice under the PDPA? The text itself will be provided before strangers are invited.',
+'Recruitment channel codes in sign-up links: is that acceptable as the way to prove the 50 users are strangers?',
+'The retention target: what share of adopters still completing quests in week 2 counts as success?',
+'Repeat behaviour: can we add a single "Did you do this on your own?" question on day 7?',
+'"Not now" on L3: should a deferred quest still count if it\'s completed the next morning, before 4am?',
+'Content gap from Part 1: there are no self-care (PSC) quests on the board yet.',
+];
+
+const el=document.getElementById('flows');
+el.innerHTML=FLOWS.map(f=>`<section class="flow" id="${f.id}"><div class="flowhead"><div class="eyebrow">${f.eyebrow}</div><h2>${f.title}</h2><p class="path">${f.path}</p><p class="lede">${f.lede}</p></div><div class="grid">${
+ f.screens.map(s=>`<article class="screen" id="${s.c}"><div class="sid"><span class="code">${s.c}</span><span class="name">${s.n}</span>${[...s.s].map(k=>T[k]).join(' ')}</div><div class="phone ${s.lock?'lock':''}"><div class="body">${s.ui}</div></div><div class="notes"><p><span class="k">Purpose</span>${s.p}</p><p><span class="k">Controls</span>${s.ctl}</p>${s.ev.length?`<p><span class="k">Events</span>${s.ev.map(e=>`<code>${e}</code>`).join(' ')}</p>`:''}</div></article>`).join('')
+}</div></section>`).join('');
+
+document.querySelector('#tele tbody').innerHTML=TELE.map(r=>r.length==1?`<tr class="grp"><td colspan="5">${r[0]}</td></tr>`:`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${T[r[4]]}</td></tr>`).join('');
+document.getElementById('openlist').innerHTML=OPEN.map(o=>`<li>${o}</li>`).join('');
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(!t)return;
+ t.scrollIntoView({block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1400);});
+</script>
