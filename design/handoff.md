@@ -1,0 +1,142 @@
+# FamBuddy: Handoff log
+
+Read this first. It says where the work stands and what changed most recently. The newest entry goes at the top.
+
+## Where things stand (Thu 3 Dec 2026, 5:10 PM SGT): moving to Claude Code
+
+The design work now continues in a GitHub repository with Claude Code. Anyone picking up should read this file first, then `design-brief.md`, then `spec.md` section 8, then the screen flows page.
+
+### Files in this handoff
+| File | What it is | Status |
+|---|---|---|
+| `design-brief.md` | The client's brief: what and why | v1.1, approved |
+| `spec.md` | Requirements for developers. Sections 1 and 2 cover the habit and loop. Section 8 has the screen requirements, flow by flow (8.0 to 8.5). | Sections 1, 2 and 8 approved. Sections 3 to 7 and 9 to 13 are still empty. |
+| `screen-flows-v2.html` | The wireframes, in the approved look, all full screen. Live copy: https://claude.ai/artifact/CYuGwzmVRs8d4dyyrsxo1g. Open it in any browser. | Five flows reviewed. Telemetry tables not yet reviewed. |
+| `handoff.md` | This file | Current |
+| `stage-1-questions-and-loop.md` | Stage 1 draft: questions and the loop | Approved; now folded into spec.md sections 1 and 2. Kept for history. |
+| `stage-2-part-1-game-rules.md` | Stage 2 Part 1 draft game rules | Paused and partly out of date (see its header note). Use as a starting point for spec.md sections 3 to 7. |
+| `preview/full-*.png` | Picture previews of each flow in the approved look | Snapshots from 3 Dec 2026 |
+| `archive/screen-flows-v1-greyscale.html` | The old greyscale wireframes (artifact ESh5Lsq8C1o5yUuVhRBJqZ, v10) | Superseded by `screen-flows-v2.html`. Kept for history only. |
+
+All paths above are inside the `design/` folder of the GitHub repository WeiLieh/FamBuddyExp2. The four source PDFs from the client (high-level requirements, feature set, UI design direction, quests and tips) are **not** in the repository because of their size (about 60 MB together); they stay in the claude.ai project files.
+
+### How we work
+- Labels: ✅ Decided · [Proposed] · [Open].
+- Wei Lieh comments on screens by code (O1, L1, R2, P1, S1 and so on). Every change is logged in spec.md and in the change log below.
+- The guardrails in the Habit and Gamification Designer prompt take priority over the brief. Clashes are flagged for the client to decide.
+- Design only. No app code, except throwaway prototype code for clickable wireframes.
+
+### Next up
+1. **L1b reward reveal:** confirm that the item reveal sits on the celebration screen (replacing R1), with R2 and R3 as states of the map.
+2. **S3 Welcome back:** review it.
+3. **Telemetry tables:** review the events, the measures with targets, and the personal-data list (at the bottom of the screen flows page).
+4. **Fill the rest of spec.md:**
+   - progression and rewards (§3)
+   - reminders (§4)
+   - after the habit forms (§5)
+   - restarting after a gap (§6)
+   - edge cases (§7)
+   - events (§10)
+   - playtest plan (§11)
+   - data and accessibility (§12)
+   - risks (§13)
+
+   The draft rules in `stage-2-part-1-game-rules.md` are partly out of date. See the header note in that file.
+
+### Open items
+- **O9:** how the system picks the exact send time inside the 2-hour window.
+- **Retention target:** the share of adopters still completing quests in week 2.
+- **Repeat behaviour:** whether to ask "Did you do this on your own?" on day 7.
+- **Quest content:** the board has 30 quests (10 per pillar) and **no PSC quests**. The brief says 49.
+- **PDPA:** who approves the privacy notice. The text stays a placeholder until before strangers are invited.
+- **Recruitment channel codes:** whether they're acceptable as proof that the 50 users are strangers.
+- **L3 "Not now":** whether a deferred quest counts if it's done before 4am.
+
+## Change log
+
+### 2026-12-03
+- Moved into the GitHub repository WeiLieh/FamBuddyExp2 under `design/`, with a `CLAUDE.md` at the top level that holds the Habit and Gamification Designer prompt. The old greyscale page is in `design/archive/`.
+- Handoff prepared for the move to GitHub and Claude Code. The "Where things stand" section was rewritten.
+- **Client feedback:**
+  - O1: "Get started" plus a small "Sign in with mobile" link.
+  - O10 becomes the full-screen Neighbourhood tab, with a reward card over the map.
+  - The client asked to preview every screen full screen instead of as a bottom sheet. The client approved it, and it's published as v2, version 2.
+- **The client approved the visual look.**
+  - Published a **new** artifact, "FamBuddy Screen Flows v2", at https://claude.ai/artifact/CYuGwzmVRs8d4dyyrsxo1g. The source is `screen-flows-v2.html`.
+  - It has five flows: Onboarding, Logging a quest, Getting and using a reward, Your neighbourhood: Map and Progress, and Settings. It also has the telemetry tables.
+  - The old greyscale page (ESh5Lsq8C1o5yUuVhRBJqZ, v10) is now superseded. **Use v2 from now on.**
+- **Client feedback on the restyle preview:**
+  - L0 is now the phone's home screen with the notification.
+  - The order is L1 → L3 → L4 → L1b. L1b is a celebration that leads to P1. Proposed: L1b also reveals the item (replacing R1), and R2 and R3 become states of the map.
+  - Settings screens are full screen.
+  - spec.md is updated. The page is **still unpublished**; a second preview was sent.
+- Restyled the wireframes to match the client's v2 visual design (cream background, green pill buttons, sky-and-hills band, rounded headings). The otter and the v2 features are not included. Preview PNGs are in `design/preview/`. Published later as v2 (see above).
+- Client decided: the parent stays signed in until they sign out, with no 30-day limit. S1 is updated (page v10).
+- Client approved keeping "Delete my data" as a link at the bottom of S8.
+- The client approved the 3 neighbourhood proposals: the unlock bar, the streak counting rule, and the 3/2/1 rating average.
+- **Settings rebuilt from the client's reference** (page v8, spec.md 8.5):
+  - S1 has 4 groups.
+  - New screens: S5 Your name, S6 Behaviours, S7 Reminder times, S8 What we record, S9 Sign out.
+  - S2 is renamed "Pause reminders".
+  - Open: the "signed in for 30 days" line.
+  - Flagged: Delete my data was crossed out, but the guardrails require it. I proposed a link on S8.
+- **Neighbourhood review (client):**
+  - O10 is OK.
+  - L3 is just the "Done" rename.
+  - P1: no Move button (pan with a finger), and the text reads "X rewards claimed".
+  - P2 is removed. The item story is now a bubble on the map.
+  - P3: tap an item to show its story and drag it, then tap the map or Done to exit.
+  - P4: past 7 days with a pillar pill under each day, current and best streak (forgiving), totals by all 4 pillars since onboarding, and the average rating.
+  - Page v7, and new spec.md section 8.4.
+  - Telemetry: `item_story_viewed` becomes `item_tapped`.
+- **Onboarding and quest changes (client):**
+  - O5 (Your data) moves to just after O8.
+  - O10 now gives a free first reward, with an animation and the item auto-placed on the map, and its button is "Do today's quest!".
+  - The L3 button is renamed "Done".
+  - Page v6, spec.md 8.1 and 8.2 updated.
+  - Telemetry: `item_awarded` gains a `source` field (quest or welcome).
+- **App structure (client):**
+  - 3 global tabs: Today's quest, Neighbourhood and Settings.
+  - Neighbourhood has 2 sub-tabs: Map, and Progress (progress, streaks, how the moments felt, rewards later).
+  - Settings holds every control.
+  - Regenerated the screens on the page (v10): P1 is now the Map sub-tab, P4 is the Progress sub-tab, and S1 is the Settings tab.
+  - The in-app wording changes from "estate" to "neighbourhood". The art direction is still called "Our HDB Estate".
+  - Logged in spec.md section 8.0.
+  - Telemetry: `estate_viewed` becomes `map_viewed`, `summary_viewed` becomes `progress_viewed`, and `nickname_changed` is new.
+
+### 2026-12-02
+- End of session. Rewrote "Where things stand" with a list of what's next, the open items and file statuses. Added a header note to the Stage 2 Part 1 file marking it as paused and out of date.
+- **Quest and reward review (client):**
+  - S4: login (phone number plus OTP) is needed only if the front-end cache is wiped.
+  - O8 and O9 are approved for now.
+  - L0: the reminder is skipped if today's quest is already done.
+  - L1 and L2 are merged, with the quest and tip shown on Today.
+  - L5 is removed, so L4 now goes straight to R1.
+  - R1 has no choosing: 1 item per quest.
+  - R4 (the "To place" tray) is removed.
+  - R5 unlocks are approved.
+  - Updated the screen flows page (v4) and spec.md sections 8.2 and 8.3.
+  - Telemetry: `item_offered` and `item_chosen` become `item_awarded`, `quest_viewed` becomes `tip_expanded`, and `item_deferred` is dropped.
+- **Onboarding review (client):**
+  - O1, O2, O3 and O10 are approved.
+  - O4 is nickname only, with no PIN.
+  - O5 has a placeholder privacy notice for now.
+  - O6 (family interests) is removed.
+  - O7 has a new title and explainer.
+  - O8 offers 2-hour windows: after dinner 6–8 pm, bedtime 8–10 pm, breakfast 6–8 am, or the parent's own 2-hour slot.
+  - O9 has no "remind me at" time. The system picks the send time, and the logic is Open.
+  - Updated the screen flows page (v2), spec.md section 8.1, and design-brief v1.1.
+  - The telemetry and data tables now drop the PIN and family interests, and `reminder_set` is replaced by `quest_window_set`.
+  - New Open items: how returning parents log in without a PIN, and the send-time logic.
+- Published the screen flows artifact v1. It has 4 flows (onboarding O1 to O10, logging a quest L0 to L5, rewards R1 to R5, progress P1 to P4), supporting screens S1 to S4, a telemetry event table, measures with targets, and a personal-data list. The source is `screen-flows.html`.
+- The client approved Stage 1, including its 3 proposals. Moved it into `spec.md` sections 1 and 2.
+- Sent Stage 2 Part 1: quest pair rules, rewards, estate progression, streak, reminder fading, restart. All numbers are settings. Flagged that the board has 30 quests and no PSC quests, against the 49 in the brief.
+- Correction from the client: the reward doesn't depend on the pillar. Any completed quest earns 1 estate item, and the pillar has no effect on the estate. Removed the pillar-linked estate areas and the quest-matched "memory" items from Stage 1 v2.
+- The client approved design brief v1.0.
+- Revised `stage-1-questions-and-loop.md` to v2 against the brief. Three questions are left, each with a proposal: which child a quest is for, how often a PSC quest appears, and the rating wording.
+- `design-brief.md` v1.0: no Open items left. The parent picks the reminder time (6pm default). PSC is a quest category, not a notification. The daily pair is 2 chosen pillars, or 1 chosen pillar plus PSC.
+- `design-brief.md` v0.3: folded in Wei Lieh's answers (MSF is the client, problem statement, 50 strangers for adoption and retention, 1 to 2 week run, parents only, four pillars, two content types, "Our HDB Estate", five flows). Detail-level items moved to the spec: unchosen-quest gap (3 days, a setting), rating wording, streak rule, data list.
+- Rewrote `design-brief.md` as v0.2 for readability. Decided items are marked ✅ and gaps are marked [Open]; each item has its own line.
+- Created `design-brief.md` v0.1 from the four PDFs. Gaps are marked Open.
+- Created the `spec.md` and `handoff.md` shells.
+- Sent the first Stage 1 draft with 14 questions. Three of them flag clashes between the brief and the guardrails: the fixed 6pm reminder, the streak reset, and the separate self-care push.
