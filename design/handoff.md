@@ -49,11 +49,12 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 - **Quest content:** the board has 30 quests (10 per pillar) and **no PSC quests**. The brief says 49.
 - **PDPA:** who approves the privacy notice. The text stays a placeholder until before strangers are invited.
 - **Recruitment channel codes:** whether they're acceptable as proof that the 50 users are strangers.
-- **L3 "Not now":** whether a deferred quest counts if it's done before 4am.
 
 ## Change log
 
 ### 2026-12-06
+- ✅ **New principle: default to simplicity** (spec.md section 0, CLAUDE.md).
+- ✅ **Quest day runs midnight to midnight** Singapore time; a quest counts for the day it's marked done (spec.md 8.2). Follow-on rules for after midnight are Proposed. The 4 am draft rule is superseded.
 - Created `changes-2026-12-06.md`, a one-page summary of today's changes for the team. It is updated as the session goes.
 - Start-of-session protocol run. Open questions reordered by flow: Onboarding, Quest, Rewards, Progress, Support, then other.
 - ✅ **O9 decided:** the reminder is sent at the start of the chosen window (for example 6 pm for 6–8 pm). The window stays as an allowance for the system and future experiments. spec.md 2 and 8.1, screen flows O9 and S7 updated.

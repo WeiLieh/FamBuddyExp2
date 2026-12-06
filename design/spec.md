@@ -8,6 +8,10 @@
 - [Proposed] = the designer's idea, waiting for approval
 - [Open] = still needs an answer
 
+## 0. Design principles
+
+✅ **Default to simplicity** (decided 6 Dec 2026). When there's a choice, pick the simplest rule that does the job, for the parent and for the developer. Add complexity only when testing shows the simple rule fails. Example: the quest day runs midnight to midnight, not 4 am to 4 am.
+
 ## 1. Habit definition and how we know it happened
 
 ✅ **The target habit:** "At my chosen time, I spend one or two minutes connecting with my child in a small, intentional way."
@@ -123,6 +127,8 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 | L1b reward | L1b also reveals today's item, replacing R1. The map then opens in placing mode (R2). | [Proposed] |
 | L2 Quest detail | **Removed** (merged into L1). | ✅ Decided |
 | L3 Go connect | The button is **"Done"** (renamed 3 Dec) and goes to L4. "Not now" goes back to Today and keeps the choice for the day. | ✅ Approved |
+| Quest day | A quest day runs **midnight to midnight, Singapore time**. A quest counts for the day it is marked "Done". Example: a quest chosen in the 8–10 pm window and marked done at 12:01 am counts for the **next** day. | ✅ Decided (6 Dec) |
+| Quest day, after midnight | If a quest chosen yesterday is marked done after midnight, it is that day's quest (the one-item-a-day limit applies to the new day). Any quest chosen but not done goes back into the pool like an unchosen quest, so it returns within 3 days. There is no "I did it yesterday" button. | [Proposed] |
 | L4 Rating | "How did that feel?" 🙂 / 😐 / 😕, which can be skipped. It goes to **L1b** (3 Dec). | ✅ Decided |
 | L5 Done for today | **Removed.** It was redundant, because the reward follows L4. | ✅ Decided |
 

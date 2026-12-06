@@ -28,7 +28,7 @@ Every number marked ⚙ is a setting the team can change without new code.
 4. Within a pillar, pick a quest that is eligible: not done in the last 49 days ⚙, and not passed over in the last 3 days ⚙. Prefer quests the parent hasn't seen yet.
 5. If no quest in a pillar is eligible, pick the one done longest ago.
 
-[Proposed] **The quest day starts at 4am** ⚙ Singapore time, so a quest done at 11:30pm still counts for that evening.
+~~[Proposed] The quest day starts at 4am~~ Superseded 6 Dec: the quest day runs midnight to midnight (see spec.md 8.2).
 
 ✅ The parent does one quest a day. The other quest returns later under the 3-day setting.
 
