@@ -1,4 +1,4 @@
-<title>FamBuddy Screen Flows v2</title>
+<title>FamBuddy Screen Flows</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
@@ -138,12 +138,23 @@ html{scroll-behavior:smooth}
 .phone.home .body::before{content:none}
 .wf-img.map{flex:1;min-height:120px}
 .overlay-card{position:absolute;left:8px;right:8px;bottom:8px;background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;text-align:left;box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}
-</style>
+.verbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;max-width:70ch}.verbadge{display:inline-block;background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:3px 12px;font-size:.85rem}.vermeta{color:var(--muted);font-weight:700;margin-left:6px}.verwhat{margin-top:6px;font-size:.92rem}.verbox summary{cursor:pointer;margin-top:6px;font-weight:700;color:var(--green-d)}.verbox ul{margin:6px 0 0;padding-left:18px;font-size:.88rem}.gifbox{margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;max-width:340px}.gifbox img{display:block;width:100%;height:auto;border-radius:10px}.gifbox figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}</style>
 
 <div class="wrap">
 <header class="top">
   <div class="eyebrow">FamBuddy · Experiment 2 · Draft for discussion</div>
-  <h1>FamBuddy Screen Flows v2</h1>
+  <h1>FamBuddy Screen Flows</h1>
+  <div class="verbox"><span class="verbadge">Version 10</span> <span class="vermeta">6 Dec 2026</span><div class="verwhat"><b>What changed:</b> a version number now shows here and goes up with every change. The reward flow (Getting and using a reward) has an animated preview.</div>
+  <details><summary>Version history (6 Dec 2026)</summary><ul>
+  <li><b>10:</b> version number added; reward GIF added to Flow 3</li>
+  <li><b>9:</b> three daily scenarios: expired screen (L3e), "Not today" (L1, L1d); "Not now" removed from L3</li>
+  <li><b>8:</b> L3e message only</li>
+  <li><b>7:</b> first L3e (quest expired)</li>
+  <li><b>6:</b> reward flow simplified: item auto-placed, Done, "Done for today" (L1c); unlock bar removed</li>
+  <li><b>5:</b> L1 without "More"; day-7 question dropped</li>
+  <li><b>4:</b> quest day midnight to midnight</li>
+  <li><b>3:</b> O9: reminder sent at the start of the window</li>
+  </ul></details></div>
   <p class="lede">Wireframes for the five flows, in the agreed FamBuddy look, plus the telemetry tables. Tap any green button inside a screen to jump to the screen it leads to. Under each screen are its purpose, what its controls do, and the events it records. Illustrations are placeholders.</p>
   <div class="legend"><span class="tag d">Decided</span> from the brief or your chat <span class="tag p">Proposed</span> my idea <span class="tag o">Open</span> needs an answer</div>
   <nav class="toc" aria-label="Sections">
@@ -251,7 +262,7 @@ screens:[
  p:'Decided (3 Dec): a celebratory screen after the rating that leads straight to the neighbourhood map. Decided (6 Dec): it also reveals today\'s item (replacing R1). The bench animates in as it appears. The line under the heading names the item. There is no separate reward pill.',ctl:'Go to my neighbourhood → the map with the new item already placed (R2). Preview animation: design/preview/fambuddy-reward-flow.gif',ev:['celebration_shown','item_awarded (item_id, source = quest)']},
 ]},
 {id:'rewards',eyebrow:'Flow 3',title:'Getting and using a reward',path:'From L1b → <b>R2</b> Map: the new item is already placed → <b>Done</b> → <b>L1c</b> Today: done for today ✓ · When a count is reached: <b>R5</b> New area unlocked. <i>R1 merged into L1b on 3 Dec; R4 removed on 2 Dec; R3 and "place it" removed on 6 Dec.</i>',
-lede:'Rule: every completed quest earns 1 item, whatever the pillar, and at most 1 a day. There\'s no choosing. Items are never taken away. Decided (6 Dec): items are placed for the parent automatically, in a fixed order (reward 1, 2, 3 and so on). The parent can drag any item to move it.',
+lede:'<figure class="gifbox"><img src="preview/fambuddy-reward-flow.gif" alt="Animation of the reward flow: the bench pops in on the celebration screen, the parent taps Go to my neighbourhood, a hand shows the bench can be dragged, the parent drags it, taps Done, and Today shows Done for today." loading="lazy"><figcaption>Preview animation: L1b → map (R2) → Done → Today (L1c). The hand hint shows on the first reward only.</figcaption></figure><br>Rule: every completed quest earns 1 item, whatever the pillar, and at most 1 a day. There\'s no choosing. Items are never taken away. Decided (6 Dec): items are placed for the parent automatically, in a fixed order (reward 1, 2, 3 and so on). The parent can drag any item to move it.',
 screens:[
 {c:'R2',n:'Map: item already placed',s:'d',ui:`${sub(0)}<div class="wf-img map" style="position:relative">Neighbourhood map<br>The new bench is placed and glowing<br>First reward only: an animated hand shows it can be dragged</div><div class="wf-t"><b>7 rewards claimed</b> for your neighbourhood</div><div class="spacer"></div>${B('Done','L1c')}${tabs(1)}`,
  p:'Decided (6 Dec): the item is placed automatically and glows. The first time only, a short animation of a hand dragging the item shows it can be moved (no text). From then on, each new reward just glows. The parent can drag it to a new spot, then taps Done. The unlock bar and the "drag it to move it" line were removed.',ctl:'Drag the glowing item to move it (optional). Done → L1c Today, or → R5 when an area unlocks. Animations respect reduced motion.',ev:['item_placed (item_id, auto: yes)','item_moved (item_id)','drag_hint_shown (first reward only)']},

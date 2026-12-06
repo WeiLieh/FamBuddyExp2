@@ -52,6 +52,7 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 ## Change log
 
 ### 2026-12-06
+- **Screen flows page version 10:** version number and history now shown on the page; reward GIF embedded in Flow 3. New rule in CLAUDE.md: every change bumps the version, logged here and in the day's changes file. Earlier publishes today = versions 3 to 9.
 - ✅ **Three daily scenarios:** Done before midnight counts; Done after midnight → L3e expired, doesn't count; new "Not today" link on Today → L1d. "Not now" removed from L3. Open: when the next day's quests become visible. spec.md 8.2.
 - ✅ **Reward flow simplified:** item auto-placed in a fixed order; L1b names the item and the bench animates in; map shows it glowing; **Done** → Today shows "Done for today ✓". First reward only: animated hand drag hint. Unlock bar removed. R1, R3 removed. Preview GIF in `design/preview/`. spec.md 8.2–8.4; page v6.
 - ✅ L1: no "More" link; title, body and tip show in full (spec.md 8.2, page L1). Event `tip_expanded` removed.
