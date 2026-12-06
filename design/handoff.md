@@ -2,7 +2,9 @@
 
 Read this first. It says where the work stands and what changed most recently. The newest entry goes at the top.
 
-## Where things stand (Thu 3 Dec 2026, 5:10 PM SGT): moving to Claude Code
+## Where things stand (Sun 6 Dec 2026, end of session)
+
+Quest, rewards and map flows are settled (screen flows page v11). Today's full list of changes is in `changes-2026-12-06.md`; a team-ready summary is at the top of it. Earlier setup notes from 3 Dec are kept below.
 
 The design work now continues in a GitHub repository with Claude Code. Anyone picking up should read this file first, then `design-brief.md`, then `spec.md` section 8, then the screen flows page.
 
@@ -27,32 +29,35 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 - Design only. No app code, except throwaway prototype code for clickable wireframes.
 
 ### Next up
-1. **L1b reward reveal:** confirm that the item reveal sits on the celebration screen (replacing R1), with R2 and R3 as states of the map.
-2. **S3 Welcome back:** review it.
-3. **Telemetry tables:** review the events, the measures with targets, and the personal-data list (at the bottom of the screen flows page).
-4. **Fill the rest of spec.md:**
-   - progression and rewards (§3)
-   - reminders (§4)
-   - after the habit forms (§5)
-   - restarting after a gap (§6)
-   - edge cases (§7)
-   - events (§10)
-   - playtest plan (§11)
-   - data and accessibility (§12)
-   - risks (§13)
-
-   The draft rules in `stage-2-part-1-game-rules.md` are partly out of date. See the header note in that file.
+1. **Telemetry, group 1 of 4 (onboarding and account):** proposed keep 7 events, cut 3 (otp_requested, otp_verified, onboarding_completed). Awaiting Wei Lieh's OK. Then groups 2 (daily loop, now with quest_skipped_today, quest_expired and the L1a state), 3 (rewards and progress) and 4 (control and harm). Principle: record only events that answer a question we'll ask.
+2. **Week-2 retention target:** what share of adopters still completing quests in week 2 counts as success.
+3. **S3 Welcome back:** review it.
+4. **PDPA approver** for the privacy notice.
+5. **Recruitment channel codes** as proof the 50 users are strangers.
+6. **Fill the rest of spec.md** (§3 to §7, §10 to §13), reusing `stage-2-part-1-game-rules.md` after bringing it in line with the decisions. Quest content is parked: the content team will deliver it.
 
 ### Open items
-- **O9:** how the system picks the exact send time inside the 2-hour window.
 - **Retention target:** the share of adopters still completing quests in week 2.
-- **Repeat behaviour:** whether to ask "Did you do this on your own?" on day 7.
-- **Quest content:** the board has 30 quests (10 per pillar) and **no PSC quests**. The brief says 49.
+- **Quest content (parked, team to deliver):** the content team will write 60 quests (15 per category) with tips, using `design/content/fambuddy-quest-content-template.xlsx`. Raise again only if development is blocked.
 - **PDPA:** who approves the privacy notice. The text stays a placeholder until before strangers are invited.
 - **Recruitment channel codes:** whether they're acceptable as proof that the 50 users are strangers.
-- **L3 "Not now":** whether a deferred quest counts if it's done before 4am.
 
 ## Change log
+
+### 2026-12-06
+- **Screen flows page v11:** ✅ quests appear on Today only from the reminder time (new L1a "Your quests arrive at 8:00 pm", wording Proposed); expired and skipped quests return to the pool within 3 days. New rule: link text carries the version ("screen flows page v11").
+- **Screen flows page version 10:** version number and history now shown on the page; reward GIF embedded in Flow 3. New rule in CLAUDE.md: every change bumps the version, logged here and in the day's changes file. Earlier publishes today = versions 3 to 9.
+- ✅ **Three daily scenarios:** Done before midnight counts; Done after midnight → L3e expired, doesn't count; new "Not today" link on Today → L1d. "Not now" removed from L3. spec.md 8.2.
+- ✅ **Reward flow simplified:** item auto-placed in a fixed order; L1b names the item and the bench animates in; map shows it glowing; **Done** → Today shows "Done for today ✓". First reward only: animated hand drag hint. Unlock bar removed. R1, R3 removed. Preview GIF in `design/preview/`. spec.md 8.2–8.4; page v6.
+- ✅ L1: no "More" link; title, body and tip show in full (spec.md 8.2, page L1). Event `tip_expanded` removed.
+- ✅ Day-7 "Did you do this on your own?" question dropped completely (in app and survey).
+- Working rule added to CLAUDE.md: always post a "Working on X now" line before longer tasks; never go silent.
+- Quest content parked: Wei Lieh's colleagues will write it, 15 per category (60 total); title 40, body 200, tip 100 characters. One-tab template `design/content/fambuddy-quest-content-template.xlsx` (spec.md 8.2).
+- ✅ **New principle: default to simplicity** (spec.md section 0, CLAUDE.md).
+- ✅ **Quest day runs midnight to midnight** Singapore time; a quest counts for the day it's marked done (spec.md 8.2). Follow-on rules for after midnight are Proposed. The 4 am draft rule is superseded.
+- Created `changes-2026-12-06.md`, a one-page summary of today's changes for the team. It is updated as the session goes.
+- Start-of-session protocol run. Open questions reordered by flow: Onboarding, Quest, Rewards, Progress, Support, then other.
+- ✅ **O9 decided:** the reminder is sent at the start of the chosen window (for example 6 pm for 6–8 pm). The window stays as an allowance for the system and future experiments. spec.md 2 and 8.1, screen flows O9 and S7 updated.
 
 ### 2026-12-03
 - **Two modes added (6:30 PM SGT).** `CLAUDE.md` now combines the Habit and Gamification Designer with a new Software Development Teacher role. Designer mode is the default; Wei Lieh switches with "Designer mode" or "Developer mode". The "design only, no app code" rule now applies in Designer mode only. Source copy: project files `context/combined-roles.md`, trimmed to five sections (Role, Goal, Output, Guardrails, Extra context) to fit the 16,000-character project instructions limit.

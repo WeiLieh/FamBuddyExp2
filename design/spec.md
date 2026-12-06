@@ -8,6 +8,10 @@
 - [Proposed] = the designer's idea, waiting for approval
 - [Open] = still needs an answer
 
+## 0. Design principles
+
+✅ **Default to simplicity** (decided 6 Dec 2026). When there's a choice, pick the simplest rule that does the job, for the parent and for the developer. Add complexity only when testing shows the simple rule fails. Example: the quest day runs midnight to midnight, not 4 am to 4 am.
+
 ## 1. Habit definition and how we know it happened
 
 ✅ **The target habit:** "At my chosen time, I spend one or two minutes connecting with my child in a small, intentional way."
@@ -30,7 +34,7 @@ For a parental self-care (PSC) quest, the real-life step is something small the 
 - One notification a day, sent inside a 2-hour window the parent picks during onboarding (see O8 in section 8).
 - The window names an everyday moment, such as "after dinner, 6–8 pm".
 - Over time, that moment takes over from the notification as the cue.
-- The system picks the exact send time within the window. The logic is Open.
+- ✅ The notification is sent at the **start** of the window, for example 6:00 pm for "After dinner, 6–8 pm" (decided 6 Dec). The 2-hour window is kept as an allowance for the system and for future experiments.
 - Internal trigger (a guess to test): noticing a free pocket of time when the child is nearby.
 
 ✅ **2. Action**
@@ -101,7 +105,7 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 | O8 and O9 | Approved "for now" on 2 Dec. They may be revisited. | ✅ Decided |
 | O8 detail | "Other" uses a start-time picker in 30-minute steps, and the window always lasts 2 hours. Quests can still be opened and done at any time of day; the window only decides when the notification is sent. | [Proposed] |
 | O9 Notifications | There's no "remind me at" time. This screen only asks for notification permission and shows the iPhone "Add to Home Screen" steps. | ✅ Decided |
-| O9 send time | The system picks the exact send time inside the window. The logic is to be decided. | [Open] |
+| O9 send time | **Sent at the start of the chosen window**, every day (for example 6:00 pm for 6–8 pm). The rest of the window is an allowance: delivery may land a little late on some phones, and it leaves room for future experiments, such as moving the time to just before the parent's usual quest time. No such experiment is in Experiment 2. Decided 6 Dec. | ✅ Decided |
 | O5 position | **Moved to just after O8** (3 Dec). | ✅ Decided |
 | O10 Your neighbourhood | Text: "This is your neighbourhood. Every quest you complete adds something to it." | ✅ Decided |
 | O10 layout | O10 is the **full-screen Neighbourhood tab** (Map sub-tab). The welcome text, the first reward and the "Do today's quest!" button sit in a card over the map (3 Dec). | ✅ Decided |
@@ -117,26 +121,33 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 |---|---|---|
 | L0 Reminder | One a day inside the parent's window. **Skipped if today's quest is already done.** Drawn as the **phone's own home screen** with the notification on it, not the app (3 Dec). | ✅ Decided |
 | L1 Today | **L1 and L2 are combined.** Each of the 2 quests shows its pillar tag, title, full quest text and paired tip, plus a "Let's do this one" button. The example text comes from the Quests-tips board. | ✅ Decided |
-| L1 layout | Each tip is cut to 2 lines with "More", which expands it in place. The week dots move to the Progress sub-tab to free up space. | [Proposed] |
+| L1 layout | Each quest shows its title (max 40 characters), body (max 200) and tip (max 100) **in full**. There is **no "More" link** (decided 6 Dec, to fit the content limits). The week dots move to the Progress sub-tab to free up space. | ✅ Decided |
+| Day-7 "on your own" question | **Dropped** (6 Dec), in the app and in any survey, to keep things simple. | ✅ Decided |
 | L1 done state | If the parent reopens the app after finishing, the Today tab shows "Done for today ✓". | [Proposed] |
 | L1b Celebration | A **celebratory screen** after L4 (3 Dec) that leads **straight to the neighbourhood map (P1)**. | ✅ Decided |
-| L1b reward | L1b also reveals today's item, replacing R1. The map then opens in placing mode (R2). | [Proposed] |
+| L1b reward | L1b reveals the item (replacing R1): the line under "Lovely moment!" says "You earned a void-deck bench" and the bench animates in. No separate reward pill. The button reads **"Go to my neighbourhood"** and opens the map with the item already placed. Preview: `design/preview/fambuddy-reward-flow.gif`. | ✅ Decided (6 Dec) |
 | L2 Quest detail | **Removed** (merged into L1). | ✅ Decided |
-| L3 Go connect | The button is **"Done"** (renamed 3 Dec) and goes to L4. "Not now" goes back to Today and keeps the choice for the day. | ✅ Approved |
-| L4 Rating | "How did that feel?" 🙂 / 😐 / 😕, which can be skipped. It goes to **L1b** (3 Dec). | ✅ Decided |
+| L3 Go connect | The only button is **"Done"** (renamed 3 Dec) and goes to L4. **"Not now" is removed** (6 Dec). | ✅ Decided |
+| Quest content | All quests and tips, including self-care (PSC), are written by the FamBuddy content team, using `design/content/fambuddy-quest-content-template.xlsx`: 15 quests per category, 60 in total. Each quest has an ID, title (max 40 characters), body (max 200) and one tip (max 100). ✅ Decided 6 Dec. Content parked until the team delivers it. | ✅ Decided (content to come) |
+| Quest day | A quest day runs **midnight to midnight, Singapore time**. A chosen quest must be marked "Done" before midnight on the day it was chosen (see Quest expiry below). Example: a quest chosen in the 8–10 pm window and marked done at 12:01 am has **expired** (this replaces the 6 Dec morning example that counted it for the next day). | ✅ Decided (6 Dec, updated) |
+| Three scenarios | A reminder arrives at the start of the parent's window (for example 8:00 pm). Then one of: **(1)** the parent picks a quest ("Let's do this one") and taps Done **before midnight**: it counts towards the streak. **(2)** the parent picks a quest and taps Done **after midnight**: they get the expired screen (L3e) and it **doesn't count** towards the streak. **(3)** the parent taps **"Not today"**, a new link under the quests on Today (L1): they see a forgiving screen (L1d). | ✅ Decided (6 Dec) |
+| L3e Quest expired | Today shows "The day has passed. Your quest has expired". No item is given. | ✅ Decided (6 Dec) |
+| L1d Not today | Today shows "It's OK. No more quests for today." | ✅ Decided (6 Dec) |
+| Expired or skipped quests | They return to the pool like unchosen quests (back within 3 days). Nothing earned is lost; the forgiving streak covers one missed day. | ✅ Decided (6 Dec) |
+| When quests appear | The day's quests are visible on Today **only from the reminder time** (the start of the parent's window, for example 8:00 pm). Before that, Today shows L1a "Your quests arrive at 8:00 pm" (wording Proposed). It is the same after midnight, until the next reminder. | ✅ Decided (6 Dec) |
 | L5 Done for today | **Removed.** It was redundant, because the reward follows L4. | ✅ Decided |
 
 ### 8.3 Getting and using a reward (client review, 2 Dec 2026)
 
-**The flow:** R1 Item earned → R2 Place it → R3 Placed → P1 My estate, or R5 New area unlocked
+**The flow (updated 6 Dec):** L1b Celebration → R2 Map with the item already placed → Done → L1c Today: done for today ✓ (or R5 New area unlocked). R1 and R3 removed.
 
 | Screen | Requirement | Status |
 |---|---|---|
 | R1 Item earned | **There's no choosing.** Each completed quest gives exactly 1 item. | ✅ Decided |
-| R1 which item | The item is drawn at random from the items the parent doesn't own yet. | [Proposed] |
-| R2 Place it | The parent taps a free spot and then "Place here". | ✅ Approved |
-| R2 without a tray | Since the "To place" tray is gone, "Later" is replaced by "Place it for me", which places the item automatically. The parent can move it later on P3. | [Proposed] |
-| R3 Placed | A short settle animation (under 1.5 seconds, respecting reduced motion), then the parent goes to their estate. | ✅ Approved |
+| R1 which item | Items arrive in a **fixed order** (reward 1, 2, 3 and so on), so the team can plan items around the unlocks. Random order can be tested later. | ✅ Decided (6 Dec) |
+| R2 Placement | **Items are placed automatically** (6 Dec). The parent no longer chooses a spot. The earlier "tap a spot, then Place here" step is removed. | ✅ Decided (6 Dec) |
+| R2 screen | The map opens with the new item placed and glowing. The **first reward only** shows a short animation of a hand dragging the item (no text) so the parent learns it can be moved. Later rewards just glow. The parent may drag it, then taps **Done**. "Place it for me" is removed. | ✅ Decided (6 Dec) |
+| After Done | **Done** returns the parent to Today (L1c), which is empty and shows **"Done for today ✓"** until the next quest day (midnight). R3 as a separate screen is removed. Animations respect reduced motion. | ✅ Decided (6 Dec) |
 | R4 To place tray | **Removed.** It was redundant. | ✅ Decided |
 | R5 Unlock | **Areas unlock** as the item count grows. | ✅ Decided |
 | R5 thresholds | 5, 12, 20 and 30 items, all as settings. A gap never closes an area. | [Proposed] |
@@ -149,7 +160,7 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 |---|---|---|
 | P1 Map | **No Move button.** The parent pans the map with their finger. | ✅ Decided |
 | P1 text | The line under the map reads "**X rewards claimed** for your neighbourhood". | ✅ Decided |
-| P1 unlock bar | A small bar showing the next unlock, such as "Playground unlocks at 12". | ✅ Decided (3 Dec) |
+| P1 unlock bar | **Removed** (6 Dec): the label "Playground unlocks at 12" was vague and named a surprise in advance. New areas simply appear when reached (R5). | ✅ Decided (6 Dec) |
 | P2 Item story page | **Removed.** | ✅ Decided |
 | P3 Item selected | Tapping an item shows its **story as a small bubble beside the item on the map** (the date and the quest it came from), **and** makes the item draggable. This is a state of the map, not a new page. | ✅ Decided |
 | P3 exit | Tapping anywhere on the map, or the **Done** button, goes back to panning mode (P1). Items can't be deleted. | ✅ Decided |

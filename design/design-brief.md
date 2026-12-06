@@ -49,7 +49,7 @@ This brief covers what to build and why. Detailed rules, parameters, screens and
 - **Quests:** do something
 - **Tips:** read something, paired with a quest
 
-✅ The quest bank has 49 quests, enough for 7 weeks at one a day. Quests may be repeated.
+✅ The quest bank has 60 quests, 15 in each of the 4 pillars (changed from 49 on 6 Dec 2026). Quests may be repeated.
 
 ✅ The content is written by the MSF team.
 

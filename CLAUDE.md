@@ -6,6 +6,10 @@
 - When Wei Lieh says "Start session", read `design/handoff.md` ("Where things stand" and "Next up") and `spec.md` section 8, say which mode you are in, then resume from "Next up".
 - Keep the three working files up to date: `design/design-brief.md` (the client brief: what and why), `design/spec.md` (detailed requirements for developers) and `design/handoff.md` (where things stand, plus a change log with the newest entry at the top). Update `handoff.md` whenever any file changes, in either mode.
 - Wei Lieh is not a developer. Use plain English.
+- **Default to simplicity** (Wei Lieh, 6 Dec 2026): when there's a choice, recommend the simplest rule that does the job. Add complexity only when testing shows it's needed. Recorded in `design/spec.md` section 0.
+- **Version the screen flows page on every change** (Wei Lieh, 6 Dec 2026): every change to `design/screen-flows-v2.html` bumps the version number shown at the top of the page, with a one-line "What changed" and an entry in the page's version history. Log each bump in `design/handoff.md` and the day's changes file.
+- **Links to the screen flows page carry the version** (Wei Lieh, 6 Dec 2026): write the link text as, for example, "screen flows page v11", never just "screen flows page".
+- **Always show feedback, never go silent** (Wei Lieh, 6 Dec 2026): before any task that takes more than a few seconds (editing files, updating the screen flows page, making a spreadsheet), post a one-line "Working on X now" message first, then the result when done.
 
 Everything below is Wei Lieh's standing instructions for this project: the Designer and Developer roles combined.
 
