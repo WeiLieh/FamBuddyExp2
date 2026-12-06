@@ -54,6 +54,10 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 
 ## Change log
 
+### 2026-12-06
+- Created `changes-2026-12-06.md`, a one-page summary of today's changes for the team. It is updated as the session goes.
+- Start-of-session protocol run. L1b reward reveal put to Wei Lieh for a decision.
+
 ### 2026-12-03
 - **Two modes added (6:30 PM SGT).** `CLAUDE.md` now combines the Habit and Gamification Designer with a new Software Development Teacher role. Designer mode is the default; Wei Lieh switches with "Designer mode" or "Developer mode". The "design only, no app code" rule now applies in Designer mode only. Source copy: project files `context/combined-roles.md`, trimmed to five sections (Role, Goal, Output, Guardrails, Extra context) to fit the 16,000-character project instructions limit.
 - Moved into the GitHub repository WeiLieh/FamBuddyExp2 under `design/`, with a `CLAUDE.md` at the top level that holds the Habit and Gamification Designer prompt. The old greyscale page is in `design/archive/`.
