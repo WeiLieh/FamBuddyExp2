@@ -46,13 +46,14 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 ### Open items
 - **Retention target:** the share of adopters still completing quests in week 2.
 - **Repeat behaviour:** whether to ask "Did you do this on your own?" on day 7.
-- **Quest content:** the board has 30 quests (10 per pillar) and **no PSC quests**. The brief says 49.
+- **Quest content (parked):** the content team will write all quests and tips, including PSC, using `design/content/fambuddy-quest-content-template.xlsx`. Raise again only if development is blocked.
 - **PDPA:** who approves the privacy notice. The text stays a placeholder until before strangers are invited.
 - **Recruitment channel codes:** whether they're acceptable as proof that the 50 users are strangers.
 
 ## Change log
 
 ### 2026-12-06
+- Quest content parked: Wei Lieh's colleagues will write it. New template `design/content/fambuddy-quest-content-template.xlsx` (spec.md 8.2).
 - ✅ **New principle: default to simplicity** (spec.md section 0, CLAUDE.md).
 - ✅ **Quest day runs midnight to midnight** Singapore time; a quest counts for the day it's marked done (spec.md 8.2). Follow-on rules for after midnight are Proposed. The 4 am draft rule is superseded.
 - Created `changes-2026-12-06.md`, a one-page summary of today's changes for the team. It is updated as the session goes.
