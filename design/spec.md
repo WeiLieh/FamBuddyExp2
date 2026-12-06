@@ -127,7 +127,7 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 | L1b reward | L1b also reveals today's item, replacing R1. The map then opens in placing mode (R2). | [Proposed] |
 | L2 Quest detail | **Removed** (merged into L1). | ✅ Decided |
 | L3 Go connect | The button is **"Done"** (renamed 3 Dec) and goes to L4. "Not now" goes back to Today and keeps the choice for the day. | ✅ Approved |
-| Quest content | All quests and tips, including self-care (PSC), are written by the FamBuddy content team, using `design/content/fambuddy-quest-content-template.xlsx`. The count (brief: 49) is parked until the content arrives. | [Open] (parked 6 Dec) |
+| Quest content | All quests and tips, including self-care (PSC), are written by the FamBuddy content team, using `design/content/fambuddy-quest-content-template.xlsx`: 15 quests per category, 60 in total. Each quest has an ID, title (max 40 characters), body (max 200) and one tip (max 100). ✅ Decided 6 Dec. Content parked until the team delivers it. | ✅ Decided (content to come) |
 | Quest day | A quest day runs **midnight to midnight, Singapore time**. A quest counts for the day it is marked "Done". Example: a quest chosen in the 8–10 pm window and marked done at 12:01 am counts for the **next** day. | ✅ Decided (6 Dec) |
 | Quest day, after midnight | If a quest chosen yesterday is marked done after midnight, it is that day's quest (the one-item-a-day limit applies to the new day). Any quest chosen but not done goes back into the pool like an unchosen quest, so it returns within 3 days. There is no "I did it yesterday" button. | [Proposed] |
 | L4 Rating | "How did that feel?" 🙂 / 😐 / 😕, which can be skipped. It goes to **L1b** (3 Dec). | ✅ Decided |
