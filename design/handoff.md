@@ -2,7 +2,9 @@
 
 Read this first. It says where the work stands and what changed most recently. The newest entry goes at the top.
 
-## Where things stand (Thu 3 Dec 2026, 5:10 PM SGT): moving to Claude Code
+## Where things stand (Sun 6 Dec 2026, end of session)
+
+Quest, rewards and map flows are settled (screen flows page v11). Today's full list of changes is in `changes-2026-12-06.md`; a team-ready summary is at the top of it. Earlier setup notes from 3 Dec are kept below.
 
 The design work now continues in a GitHub repository with Claude Code. Anyone picking up should read this file first, then `design-brief.md`, then `spec.md` section 8, then the screen flows page.
 
@@ -27,25 +29,16 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 - Design only. No app code, except throwaway prototype code for clickable wireframes.
 
 ### Next up
-1. ~~L1b reward reveal~~ Decided 6 Dec (see change log).
-2. **S3 Welcome back:** review it.
-3. **Telemetry tables:** review the events, the measures with targets, and the personal-data list (at the bottom of the screen flows page).
-4. **Fill the rest of spec.md:**
-   - progression and rewards (§3)
-   - reminders (§4)
-   - after the habit forms (§5)
-   - restarting after a gap (§6)
-   - edge cases (§7)
-   - events (§10)
-   - playtest plan (§11)
-   - data and accessibility (§12)
-   - risks (§13)
-
-   The draft rules in `stage-2-part-1-game-rules.md` are partly out of date. See the header note in that file.
+1. **Telemetry, group 1 of 4 (onboarding and account):** proposed keep 7 events, cut 3 (otp_requested, otp_verified, onboarding_completed). Awaiting Wei Lieh's OK. Then groups 2 (daily loop, now with quest_skipped_today, quest_expired and the L1a state), 3 (rewards and progress) and 4 (control and harm). Principle: record only events that answer a question we'll ask.
+2. **Week-2 retention target:** what share of adopters still completing quests in week 2 counts as success.
+3. **S3 Welcome back:** review it.
+4. **PDPA approver** for the privacy notice.
+5. **Recruitment channel codes** as proof the 50 users are strangers.
+6. **Fill the rest of spec.md** (§3 to §7, §10 to §13), reusing `stage-2-part-1-game-rules.md` after bringing it in line with the decisions. Quest content is parked: the content team will deliver it.
 
 ### Open items
 - **Retention target:** the share of adopters still completing quests in week 2.
-- **Quest content (parked):** the content team will write 60 quests (15 per category) with tips, using `design/content/fambuddy-quest-content-template.xlsx`. Raise again only if development is blocked.
+- **Quest content (parked, team to deliver):** the content team will write 60 quests (15 per category) with tips, using `design/content/fambuddy-quest-content-template.xlsx`. Raise again only if development is blocked.
 - **PDPA:** who approves the privacy notice. The text stays a placeholder until before strangers are invited.
 - **Recruitment channel codes:** whether they're acceptable as proof that the 50 users are strangers.
 
@@ -54,7 +47,7 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 ### 2026-12-06
 - **Screen flows page v11:** ✅ quests appear on Today only from the reminder time (new L1a "Your quests arrive at 8:00 pm", wording Proposed); expired and skipped quests return to the pool within 3 days. New rule: link text carries the version ("screen flows page v11").
 - **Screen flows page version 10:** version number and history now shown on the page; reward GIF embedded in Flow 3. New rule in CLAUDE.md: every change bumps the version, logged here and in the day's changes file. Earlier publishes today = versions 3 to 9.
-- ✅ **Three daily scenarios:** Done before midnight counts; Done after midnight → L3e expired, doesn't count; new "Not today" link on Today → L1d. "Not now" removed from L3. Open: when the next day's quests become visible. spec.md 8.2.
+- ✅ **Three daily scenarios:** Done before midnight counts; Done after midnight → L3e expired, doesn't count; new "Not today" link on Today → L1d. "Not now" removed from L3. spec.md 8.2.
 - ✅ **Reward flow simplified:** item auto-placed in a fixed order; L1b names the item and the bench animates in; map shows it glowing; **Done** → Today shows "Done for today ✓". First reward only: animated hand drag hint. Unlock bar removed. R1, R3 removed. Preview GIF in `design/preview/`. spec.md 8.2–8.4; page v6.
 - ✅ L1: no "More" link; title, body and tip show in full (spec.md 8.2, page L1). Event `tip_expanded` removed.
 - ✅ Day-7 "Did you do this on your own?" question dropped completely (in app and survey).
