@@ -53,6 +53,7 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 ## Change log
 
 ### 2026-12-06
+- Working rule added to CLAUDE.md: always post a "Working on X now" line before longer tasks; never go silent.
 - Quest content parked: Wei Lieh's colleagues will write it. New template `design/content/fambuddy-quest-content-template.xlsx` (spec.md 8.2).
 - ✅ **New principle: default to simplicity** (spec.md section 0, CLAUDE.md).
 - ✅ **Quest day runs midnight to midnight** Singapore time; a quest counts for the day it's marked done (spec.md 8.2). Follow-on rules for after midnight are Proposed. The 4 am draft rule is superseded.

@@ -7,6 +7,7 @@
 - Keep the three working files up to date: `design/design-brief.md` (the client brief: what and why), `design/spec.md` (detailed requirements for developers) and `design/handoff.md` (where things stand, plus a change log with the newest entry at the top). Update `handoff.md` whenever any file changes, in either mode.
 - Wei Lieh is not a developer. Use plain English.
 - **Default to simplicity** (Wei Lieh, 6 Dec 2026): when there's a choice, recommend the simplest rule that does the job. Add complexity only when testing shows it's needed. Recorded in `design/spec.md` section 0.
+- **Always show feedback, never go silent** (Wei Lieh, 6 Dec 2026): before any task that takes more than a few seconds (editing files, updating the screen flows page, making a spreadsheet), post a one-line "Working on X now" message first, then the result when done.
 
 Everything below is Wei Lieh's standing instructions for this project: the Designer and Developer roles combined.
 
