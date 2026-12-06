@@ -127,13 +127,14 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 | L1b Celebration | A **celebratory screen** after L4 (3 Dec) that leads **straight to the neighbourhood map (P1)**. | ✅ Decided |
 | L1b reward | L1b reveals the item (replacing R1): the line under "Lovely moment!" says "You earned a void-deck bench" and the bench animates in. No separate reward pill. The button reads **"Go to my neighbourhood"** and opens the map with the item already placed. Preview: `design/preview/fambuddy-reward-flow.gif`. | ✅ Decided (6 Dec) |
 | L2 Quest detail | **Removed** (merged into L1). | ✅ Decided |
-| L3 Go connect | The button is **"Done"** (renamed 3 Dec) and goes to L4. "Not now" goes back to Today and keeps the choice for the day. | ✅ Approved |
+| L3 Go connect | The only button is **"Done"** (renamed 3 Dec) and goes to L4. **"Not now" is removed** (6 Dec). | ✅ Decided |
 | Quest content | All quests and tips, including self-care (PSC), are written by the FamBuddy content team, using `design/content/fambuddy-quest-content-template.xlsx`: 15 quests per category, 60 in total. Each quest has an ID, title (max 40 characters), body (max 200) and one tip (max 100). ✅ Decided 6 Dec. Content parked until the team delivers it. | ✅ Decided (content to come) |
 | Quest day | A quest day runs **midnight to midnight, Singapore time**. A chosen quest must be marked "Done" before midnight on the day it was chosen (see Quest expiry below). Example: a quest chosen in the 8–10 pm window and marked done at 12:01 am has **expired** (this replaces the 6 Dec morning example that counted it for the next day). | ✅ Decided (6 Dec, updated) |
-| Quest expiry | A chosen quest must be marked **Done by midnight (Singapore time) on the same day**, or it doesn't count. If the parent taps Done after midnight, they go to Today (L3e) with the message **"The day has passed. Quest has expired"**. | ✅ Decided (6 Dec) |
-| Quest expiry, what follows | The expired quest goes back into the pool like an unchosen quest (back within 3 days). Nothing earned is lost and the forgiving streak is untouched. | [Proposed] |
-| Quest expiry, when the next quests appear | What Today shows under the expired message depends on when the day's quests become visible: from midnight (the app can be opened at any time, as O8 already says), or only from the start of the parent's window. Recommended: from midnight (nothing to schedule). If only at the window start, the screen would say "Your next quest arrives at 8 pm". | [Open] |
-| L4 Rating | "How did that feel?" 🙂 / 😐 / 😕, which can be skipped. It goes to **L1b** (3 Dec). | ✅ Decided |
+| Three scenarios | A reminder arrives at the start of the parent's window (for example 8:00 pm). Then one of: **(1)** the parent picks a quest ("Let's do this one") and taps Done **before midnight**: it counts towards the streak. **(2)** the parent picks a quest and taps Done **after midnight**: they get the expired screen (L3e) and it **doesn't count** towards the streak. **(3)** the parent taps **"Not today"**, a new link under the quests on Today (L1): they see a forgiving screen (L1d). | ✅ Decided (6 Dec) |
+| L3e Quest expired | Today shows "The day has passed. Your quest has expired". No item is given. | ✅ Decided (6 Dec) |
+| L1d Not today | Today shows "It's OK. No more quests for today." | ✅ Decided (6 Dec) |
+| Expired or skipped quests | They return to the pool like unchosen quests (back within 3 days). Nothing earned is lost; the forgiving streak covers one missed day. | [Proposed] |
+| When the next day's quests appear | From midnight, or only when the reminder arrives. One line to confirm with Wei Lieh. | [Open] |
 | L5 Done for today | **Removed.** It was redundant, because the reward follows L4. | ✅ Decided |
 
 ### 8.3 Getting and using a reward (client review, 2 Dec 2026)
