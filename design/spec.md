@@ -133,8 +133,8 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 | Three scenarios | A reminder arrives at the start of the parent's window (for example 8:00 pm). Then one of: **(1)** the parent picks a quest ("Let's do this one") and taps Done **before midnight**: it counts towards the streak. **(2)** the parent picks a quest and taps Done **after midnight**: they get the expired screen (L3e) and it **doesn't count** towards the streak. **(3)** the parent taps **"Not today"**, a new link under the quests on Today (L1): they see a forgiving screen (L1d). | ✅ Decided (6 Dec) |
 | L3e Quest expired | Today shows "The day has passed. Your quest has expired". No item is given. | ✅ Decided (6 Dec) |
 | L1d Not today | Today shows "It's OK. No more quests for today." | ✅ Decided (6 Dec) |
-| Expired or skipped quests | They return to the pool like unchosen quests (back within 3 days). Nothing earned is lost; the forgiving streak covers one missed day. | [Proposed] |
-| When the next day's quests appear | From midnight, or only when the reminder arrives. One line to confirm with Wei Lieh. | [Open] |
+| Expired or skipped quests | They return to the pool like unchosen quests (back within 3 days). Nothing earned is lost; the forgiving streak covers one missed day. | ✅ Decided (6 Dec) |
+| When quests appear | The day's quests are visible on Today **only from the reminder time** (the start of the parent's window, for example 8:00 pm). Before that, Today shows L1a "Your quests arrive at 8:00 pm" (wording Proposed). It is the same after midnight, until the next reminder. | ✅ Decided (6 Dec) |
 | L5 Done for today | **Removed.** It was redundant, because the reward follows L4. | ✅ Decided |
 
 ### 8.3 Getting and using a reward (client review, 2 Dec 2026)
