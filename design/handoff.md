@@ -52,6 +52,7 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 ## Change log
 
 ### 2026-12-06
+- ✅ **Quest expiry:** a chosen quest must be marked Done by midnight or it doesn't count; Done after midnight → Today with "The day has passed. Quest has expired" (new screen L3e). Follow-on rules Proposed. spec.md 8.2.
 - ✅ **Reward flow simplified:** item auto-placed in a fixed order; L1b names the item and the bench animates in; map shows it glowing; **Done** → Today shows "Done for today ✓". First reward only: animated hand drag hint. Unlock bar removed. R1, R3 removed. Preview GIF in `design/preview/`. spec.md 8.2–8.4; page v6.
 - ✅ L1: no "More" link; title, body and tip show in full (spec.md 8.2, page L1). Event `tip_expanded` removed.
 - ✅ Day-7 "Did you do this on your own?" question dropped completely (in app and survey).
