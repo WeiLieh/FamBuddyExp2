@@ -27,7 +27,7 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 - Design only. No app code, except throwaway prototype code for clickable wireframes.
 
 ### Next up
-1. **L1b reward reveal:** confirm that the item reveal sits on the celebration screen (replacing R1), with R2 and R3 as states of the map.
+1. ~~L1b reward reveal~~ Decided 6 Dec (see change log).
 2. **S3 Welcome back:** review it.
 3. **Telemetry tables:** review the events, the measures with targets, and the personal-data list (at the bottom of the screen flows page).
 4. **Fill the rest of spec.md:**
@@ -52,6 +52,7 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 ## Change log
 
 ### 2026-12-06
+- ✅ **Reward flow simplified:** item auto-placed in a fixed order; L1b names the item and the bench animates in; map shows it glowing; **Done** → Today shows "Done for today ✓". First reward only: animated hand drag hint. Unlock bar removed. R1, R3 removed. Preview GIF in `design/preview/`. spec.md 8.2–8.4; page v6.
 - ✅ L1: no "More" link; title, body and tip show in full (spec.md 8.2, page L1). Event `tip_expanded` removed.
 - ✅ Day-7 "Did you do this on your own?" question dropped completely (in app and survey).
 - Working rule added to CLAUDE.md: always post a "Working on X now" line before longer tasks; never go silent.

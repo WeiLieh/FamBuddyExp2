@@ -125,7 +125,7 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 | Day-7 "on your own" question | **Dropped** (6 Dec), in the app and in any survey, to keep things simple. | ✅ Decided |
 | L1 done state | If the parent reopens the app after finishing, the Today tab shows "Done for today ✓". | [Proposed] |
 | L1b Celebration | A **celebratory screen** after L4 (3 Dec) that leads **straight to the neighbourhood map (P1)**. | ✅ Decided |
-| L1b reward | L1b also reveals today's item, replacing R1. The map then opens in placing mode (R2). | [Proposed] |
+| L1b reward | L1b reveals the item (replacing R1): the line under "Lovely moment!" says "You earned a void-deck bench" and the bench animates in. No separate reward pill. The button reads **"Go to my neighbourhood"** and opens the map with the item already placed. Preview: `design/preview/fambuddy-reward-flow.gif`. | ✅ Decided (6 Dec) |
 | L2 Quest detail | **Removed** (merged into L1). | ✅ Decided |
 | L3 Go connect | The button is **"Done"** (renamed 3 Dec) and goes to L4. "Not now" goes back to Today and keeps the choice for the day. | ✅ Approved |
 | Quest content | All quests and tips, including self-care (PSC), are written by the FamBuddy content team, using `design/content/fambuddy-quest-content-template.xlsx`: 15 quests per category, 60 in total. Each quest has an ID, title (max 40 characters), body (max 200) and one tip (max 100). ✅ Decided 6 Dec. Content parked until the team delivers it. | ✅ Decided (content to come) |
@@ -136,15 +136,15 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 
 ### 8.3 Getting and using a reward (client review, 2 Dec 2026)
 
-**The flow:** R1 Item earned → R2 Place it → R3 Placed → P1 My estate, or R5 New area unlocked
+**The flow (updated 6 Dec):** L1b Celebration → R2 Map with the item already placed → Done → L1c Today: done for today ✓ (or R5 New area unlocked). R1 and R3 removed.
 
 | Screen | Requirement | Status |
 |---|---|---|
 | R1 Item earned | **There's no choosing.** Each completed quest gives exactly 1 item. | ✅ Decided |
-| R1 which item | The item is drawn at random from the items the parent doesn't own yet. | [Proposed] |
-| R2 Place it | The parent taps a free spot and then "Place here". | ✅ Approved |
-| R2 without a tray | Since the "To place" tray is gone, "Later" is replaced by "Place it for me", which places the item automatically. The parent can move it later on P3. | [Proposed] |
-| R3 Placed | A short settle animation (under 1.5 seconds, respecting reduced motion), then the parent goes to their estate. | ✅ Approved |
+| R1 which item | Items arrive in a **fixed order** (reward 1, 2, 3 and so on), so the team can plan items around the unlocks. Random order can be tested later. | ✅ Decided (6 Dec) |
+| R2 Placement | **Items are placed automatically** (6 Dec). The parent no longer chooses a spot. The earlier "tap a spot, then Place here" step is removed. | ✅ Decided (6 Dec) |
+| R2 screen | The map opens with the new item placed and glowing. The **first reward only** shows a short animation of a hand dragging the item (no text) so the parent learns it can be moved. Later rewards just glow. The parent may drag it, then taps **Done**. "Place it for me" is removed. | ✅ Decided (6 Dec) |
+| After Done | **Done** returns the parent to Today (L1c), which is empty and shows **"Done for today ✓"** until the next quest day (midnight). R3 as a separate screen is removed. Animations respect reduced motion. | ✅ Decided (6 Dec) |
 | R4 To place tray | **Removed.** It was redundant. | ✅ Decided |
 | R5 Unlock | **Areas unlock** as the item count grows. | ✅ Decided |
 | R5 thresholds | 5, 12, 20 and 30 items, all as settings. A gap never closes an area. | [Proposed] |
@@ -157,7 +157,7 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 |---|---|---|
 | P1 Map | **No Move button.** The parent pans the map with their finger. | ✅ Decided |
 | P1 text | The line under the map reads "**X rewards claimed** for your neighbourhood". | ✅ Decided |
-| P1 unlock bar | A small bar showing the next unlock, such as "Playground unlocks at 12". | ✅ Decided (3 Dec) |
+| P1 unlock bar | **Removed** (6 Dec): the label "Playground unlocks at 12" was vague and named a surprise in advance. New areas simply appear when reached (R5). | ✅ Decided (6 Dec) |
 | P2 Item story page | **Removed.** | ✅ Decided |
 | P3 Item selected | Tapping an item shows its **story as a small bubble beside the item on the map** (the date and the quest it came from), **and** makes the item draggable. This is a state of the map, not a new page. | ✅ Decided |
 | P3 exit | Tapping anywhere on the map, or the **Done** button, goes back to panning mode (P1). Items can't be deleted. | ✅ Decided |
