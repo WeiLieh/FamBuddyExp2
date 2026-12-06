@@ -44,7 +44,6 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
    The draft rules in `stage-2-part-1-game-rules.md` are partly out of date. See the header note in that file.
 
 ### Open items
-- **O9:** how the system picks the exact send time inside the 2-hour window.
 - **Retention target:** the share of adopters still completing quests in week 2.
 - **Repeat behaviour:** whether to ask "Did you do this on your own?" on day 7.
 - **Quest content:** the board has 30 quests (10 per pillar) and **no PSC quests**. The brief says 49.
@@ -56,7 +55,8 @@ All paths above are inside the `design/` folder of the GitHub repository WeiLieh
 
 ### 2026-12-06
 - Created `changes-2026-12-06.md`, a one-page summary of today's changes for the team. It is updated as the session goes.
-- Start-of-session protocol run. L1b reward reveal put to Wei Lieh for a decision.
+- Start-of-session protocol run. Open questions reordered by flow: Onboarding, Quest, Rewards, Progress, Support, then other.
+- ✅ **O9 decided:** the reminder is sent at the start of the chosen window (for example 6 pm for 6–8 pm). The window stays as an allowance for the system and future experiments. spec.md 2 and 8.1, screen flows O9 and S7 updated.
 
 ### 2026-12-03
 - **Two modes added (6:30 PM SGT).** `CLAUDE.md` now combines the Habit and Gamification Designer with a new Software Development Teacher role. Designer mode is the default; Wei Lieh switches with "Designer mode" or "Developer mode". The "design only, no app code" rule now applies in Designer mode only. Source copy: project files `context/combined-roles.md`, trimmed to five sections (Role, Goal, Output, Guardrails, Extra context) to fit the 16,000-character project instructions limit.

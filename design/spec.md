@@ -30,7 +30,7 @@ For a parental self-care (PSC) quest, the real-life step is something small the 
 - One notification a day, sent inside a 2-hour window the parent picks during onboarding (see O8 in section 8).
 - The window names an everyday moment, such as "after dinner, 6–8 pm".
 - Over time, that moment takes over from the notification as the cue.
-- The system picks the exact send time within the window. The logic is Open.
+- ✅ The notification is sent at the **start** of the window, for example 6:00 pm for "After dinner, 6–8 pm" (decided 6 Dec). The 2-hour window is kept as an allowance for the system and for future experiments.
 - Internal trigger (a guess to test): noticing a free pocket of time when the child is nearby.
 
 ✅ **2. Action**
@@ -101,7 +101,7 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 | O8 and O9 | Approved "for now" on 2 Dec. They may be revisited. | ✅ Decided |
 | O8 detail | "Other" uses a start-time picker in 30-minute steps, and the window always lasts 2 hours. Quests can still be opened and done at any time of day; the window only decides when the notification is sent. | [Proposed] |
 | O9 Notifications | There's no "remind me at" time. This screen only asks for notification permission and shows the iPhone "Add to Home Screen" steps. | ✅ Decided |
-| O9 send time | The system picks the exact send time inside the window. The logic is to be decided. | [Open] |
+| O9 send time | **Sent at the start of the chosen window**, every day (for example 6:00 pm for 6–8 pm). The rest of the window is an allowance: delivery may land a little late on some phones, and it leaves room for future experiments, such as moving the time to just before the parent's usual quest time. No such experiment is in Experiment 2. Decided 6 Dec. | ✅ Decided |
 | O5 position | **Moved to just after O8** (3 Dec). | ✅ Decided |
 | O10 Your neighbourhood | Text: "This is your neighbourhood. Every quest you complete adds something to it." | ✅ Decided |
 | O10 layout | O10 is the **full-screen Neighbourhood tab** (Map sub-tab). The welcome text, the first reward and the "Do today's quest!" button sit in a card over the map (3 Dec). | ✅ Decided |
