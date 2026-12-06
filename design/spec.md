@@ -121,7 +121,8 @@ Screen IDs match the screen flows page v2: https://claude.ai/artifact/CYuGwzmVRs
 |---|---|---|
 | L0 Reminder | One a day inside the parent's window. **Skipped if today's quest is already done.** Drawn as the **phone's own home screen** with the notification on it, not the app (3 Dec). | ✅ Decided |
 | L1 Today | **L1 and L2 are combined.** Each of the 2 quests shows its pillar tag, title, full quest text and paired tip, plus a "Let's do this one" button. The example text comes from the Quests-tips board. | ✅ Decided |
-| L1 layout | Each tip is cut to 2 lines with "More", which expands it in place. The week dots move to the Progress sub-tab to free up space. | [Proposed] |
+| L1 layout | Each quest shows its title (max 40 characters), body (max 200) and tip (max 100) **in full**. There is **no "More" link** (decided 6 Dec, to fit the content limits). The week dots move to the Progress sub-tab to free up space. | ✅ Decided |
+| Day-7 "on your own" question | **Dropped** (6 Dec), in the app and in any survey, to keep things simple. | ✅ Decided |
 | L1 done state | If the parent reopens the app after finishing, the Today tab shows "Done for today ✓". | [Proposed] |
 | L1b Celebration | A **celebratory screen** after L4 (3 Dec) that leads **straight to the neighbourhood map (P1)**. | ✅ Decided |
 | L1b reward | L1b also reveals today's item, replacing R1. The map then opens in placing mode (R2). | [Proposed] |
